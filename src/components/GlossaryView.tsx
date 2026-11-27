@@ -110,22 +110,41 @@ const SHEET_PREFIX_DECODER: SheetPrefixEntry[] = [
   },
 ];
 
+export interface GlossaryViewState {
+  activeCategory: 'all' | GlossaryCategory;
+  phaseFilter: 'ALL' | AecoPhaseCode;
+  searchQuery: string;
+  showAllNotes: boolean;
+  showSheetDecoder: boolean;
+  selectedPrefix: string;
+}
+
 interface GlossaryViewProps {
+  state: GlossaryViewState;
+  onChangeState: (next: GlossaryViewState) => void;
   onOpenRoleByCode: (roleCode: string) => void;
   onOpenWorkflow: (workflowId: string) => void;
 }
 
 export function GlossaryView({
+  state,
+  onChangeState,
   onOpenRoleByCode,
   onOpenWorkflow,
 }: GlossaryViewProps) {
-  const [activeCategory, setActiveCategory] = useState<'all' | GlossaryCategory>('all');
-  const [phaseFilter, setPhaseFilter] = useState<'ALL' | AecoPhaseCode>('ALL');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [showAllNotes, setShowAllNotes] = useState(false);
+  const {
+    activeCategory,
+    phaseFilter,
+    searchQuery,
+    showAllNotes,
+    showSheetDecoder,
+    selectedPrefix,
+  } = state;
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
-  const [showSheetDecoder, setShowSheetDecoder] = useState(true);
-  const [selectedPrefix, setSelectedPrefix] = useState<string>('A');
+
+  const updateState = (patch: Partial<GlossaryViewState>) => {
+    onChangeState({ ...state, ...patch });
+  };
 
   const activePrefixInfo =
     SHEET_PREFIX_DECODER.find((item) => item.prefix === selectedPrefix) || SHEET_PREFIX_DECODER[3];
@@ -159,16 +178,17 @@ export function GlossaryView({
   };
 
   return (
-    <div className="space-y-8">
-      <header className="flex flex-col gap-5 border-b border-[#E3E2DC] pb-6 lg:flex-row lg:items-end lg:justify-between">
+    <div className="space-y-7">
+      {/* Header & Recessed Search Console */}
+      <header className="tactile-raised flex flex-col gap-5 rounded-2xl p-6 lg:flex-row lg:items-end lg:justify-between lg:p-7">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-medium text-[#1D4ED8] tabular-nums">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0F5E62] tabular-nums">
             AECO Field &amp; Studio Reference · {AECO_GLOSSARY.length} Terms
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#181A1B]">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#2B2824]">
             Large-Project AECO Glossary
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#565B61]">
+          <p className="mt-2 text-sm leading-relaxed text-[#5F5A51]">
             Plain-English definitions for newcomers paired with large-project field notes for
             experienced staff. Filter by discipline or phase, or jump directly to the linked role
             track and workflow simulation.
@@ -176,19 +196,26 @@ export function GlossaryView({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 sm:w-64 sm:flex-initial">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A8F94]"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search term, acronym, code..."
-              aria-label="Search AECO glossary"
-              className="w-full rounded-md border border-[#D4D3CC] bg-white py-2 pl-9 pr-3 text-sm text-[#181A1B] placeholder:text-[#8A8F94]"
-            />
+          {/* Tactile Recessed Search Housing */}
+          <div className="tactile-raised-sm flex flex-1 items-center gap-2 rounded-2xl p-1.5 sm:w-72 sm:flex-initial">
+            <div className="tactile-input flex flex-1 items-center rounded-xl px-3 py-1.5">
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => updateState({ searchQuery: e.target.value })}
+                placeholder="Search term, acronym, code..."
+                aria-label="Search AECO glossary"
+                className="w-full bg-transparent text-sm text-[#2B2824] placeholder:text-[#867F72] focus:outline-none"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => updateState({ searchQuery: '' })}
+              aria-label={searchQuery ? 'Clear glossary search' : 'Search glossary'}
+              className="tactile-btn-teal flex h-9 w-9 shrink-0 items-center justify-center rounded-full cursor-pointer"
+            >
+              <Search className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+            </button>
           </div>
 
           <label htmlFor="glossary-phase-filter" className="sr-only">
@@ -197,8 +224,10 @@ export function GlossaryView({
           <select
             id="glossary-phase-filter"
             value={phaseFilter}
-            onChange={(e) => setPhaseFilter(e.target.value as 'ALL' | AecoPhaseCode)}
-            className="rounded-md border border-[#D4D3CC] bg-white px-3 py-2 text-xs font-medium text-[#181A1B]"
+            onChange={(e) =>
+              updateState({ phaseFilter: e.target.value as 'ALL' | AecoPhaseCode })
+            }
+            className="tactile-input rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#2B2824] cursor-pointer"
           >
             <option value="ALL">All Phases (7)</option>
             {AECO_PHASES.map((p) => (
@@ -210,11 +239,9 @@ export function GlossaryView({
 
           <button
             type="button"
-            onClick={() => setShowAllNotes((prev) => !prev)}
-            className={`rounded-md border px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-              showAllNotes
-                ? 'border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]'
-                : 'border-[#D4D3CC] bg-white text-[#181A1B] hover:bg-[#F0EFEA]'
+            onClick={() => updateState({ showAllNotes: !showAllNotes })}
+            className={`rounded-full px-4 py-2.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
+              showAllNotes ? 'tactile-btn-teal' : 'tactile-btn-ivory'
             }`}
           >
             {showAllNotes ? 'Hide Practice Notes' : 'Expand All Practice Notes'}
@@ -222,60 +249,58 @@ export function GlossaryView({
         </div>
       </header>
 
-      {/* Interactive Drawing Sheet Prefix Decoder (National CAD Standard) */}
+      {/* Interactive Drawing Sheet Prefix Decoder (U.S. National CAD Standard) */}
       <section
         aria-label="Drawing sheet prefix decoder"
-        className="rounded-lg border border-[#E3E2DC] bg-white"
+        className="tactile-raised overflow-hidden rounded-2xl"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
           <div>
-            <p className="font-mono text-[11px] font-medium text-[#1D4ED8]">
-              Drawing &amp; Sheet Literacy · National CAD Standard (NCS)
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0F5E62]">
+              Drawing &amp; Sheet Literacy · U.S. National CAD Standard (NCS)
             </p>
-            <h2 className="mt-0.5 text-base font-semibold text-[#181A1B]">
+            <h2 className="mt-0.5 text-lg font-bold text-[#2B2824]">
               Interactive Sheet Prefix &amp; Numbering Decoder
             </h2>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => onOpenWorkflow('drawing-sheet-literacy')}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#1D4ED8] whitespace-nowrap shrink-0 cursor-pointer hover:underline"
+              className="tactile-btn-ivory inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#0F5E62] whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Trace: Reading a Drawing Set</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
             <button
               type="button"
-              onClick={() => setShowSheetDecoder((prev) => !prev)}
+              onClick={() => updateState({ showSheetDecoder: !showSheetDecoder })}
               aria-expanded={showSheetDecoder}
-              className="inline-flex items-center gap-1 rounded border border-[#D4D3CC] bg-[#FAF9F6] px-2.5 py-1.5 text-xs font-medium text-[#181A1B] whitespace-nowrap shrink-0 cursor-pointer hover:bg-[#F0EFEA]"
+              className="tactile-btn-ivory inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>{showSheetDecoder ? 'Hide Decoder' : 'Show Decoder'}</span>
               {showSheetDecoder ? (
-                <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                <ChevronUp className="h-3.5 w-3.5 text-[#0F5E62]" aria-hidden="true" />
               ) : (
-                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                <ChevronDown className="h-3.5 w-3.5 text-[#0F5E62]" aria-hidden="true" />
               )}
             </button>
           </div>
         </div>
 
         {showSheetDecoder && (
-          <div className="border-t border-[#ECEBE6] px-5 py-4 space-y-4">
-            <div className="flex flex-wrap items-center gap-1.5">
+          <div className="border-t border-[#DFD7C8] px-6 py-5 space-y-5">
+            <div className="flex flex-wrap items-center gap-2">
               {SHEET_PREFIX_DECODER.map((item) => {
                 const isSelected = item.prefix === selectedPrefix;
                 return (
                   <button
                     key={item.prefix}
                     type="button"
-                    onClick={() => setSelectedPrefix(item.prefix)}
-                    className={`rounded border px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer transition-colors ${
-                      isSelected
-                        ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
-                        : 'border-[#E3E2DC] bg-[#FAF9F6] text-[#181A1B] hover:border-[#BFDBFE] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]'
+                    onClick={() => updateState({ selectedPrefix: item.prefix })}
+                    className={`rounded-xl px-3.5 py-2 font-mono text-xs font-bold cursor-pointer ${
+                      isSelected ? 'tactile-btn-teal' : 'tactile-btn-ivory'
                     }`}
                   >
                     {item.prefix} · {item.discipline.split(' ')[0]}
@@ -284,32 +309,34 @@ export function GlossaryView({
               })}
             </div>
 
-            <div className="grid grid-cols-1 gap-4 rounded-md border border-[#ECEBE6] bg-[#FAF9F6] p-4 lg:grid-cols-12">
+            <div className="tactile-inset grid grid-cols-1 gap-4 rounded-xl p-5 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <p className="font-mono text-xs font-semibold text-[#1D4ED8]">
+                <p className="font-mono text-xs font-bold text-[#0F5E62]">
                   Prefix {activePrefixInfo.prefix} · {activePrefixInfo.discipline}
                 </p>
-                <p className="mt-1.5 font-mono text-xs leading-relaxed text-[#181A1B]">
+                <p className="mt-1.5 font-mono text-xs leading-relaxed text-[#2B2824]">
                   {activePrefixInfo.examples}
                 </p>
               </div>
-              <div className="lg:col-span-6">
-                <p className="text-xs font-semibold text-[#181A1B]">What lives on these sheets</p>
-                <p className="mt-1 text-xs leading-relaxed text-[#565B61]">
+              <div className="lg:col-span-5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#7D7669]">
+                  What lives on these sheets
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#47433C]">
                   {activePrefixInfo.whatYouFind}
                 </p>
               </div>
-              <div className="flex flex-col justify-between gap-2 lg:col-span-2 lg:items-end">
-                <span className="text-[11px] text-[#565B61]">
+              <div className="flex flex-col justify-between gap-3 lg:col-span-3 lg:items-end">
+                <span className="font-mono text-[11px] text-[#6B655B] lg:text-right">
                   0xx Code · 1xx Plans · 3xx Sections · 5xx Details · 6xx Schedules
                 </span>
                 <button
                   type="button"
                   onClick={() => onOpenRoleByCode(activePrefixInfo.ownerRoleCode)}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#1D4ED8] whitespace-nowrap shrink-0 cursor-pointer hover:underline"
+                  className="tactile-btn-teal inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>Role: {activePrefixInfo.ownerRoleLabel}</span>
-                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -317,12 +344,12 @@ export function GlossaryView({
         )}
       </section>
 
-      {/* Segmented Category Filter Bar */}
+      {/* Recessed Segmented Category Filter Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div
           role="tablist"
           aria-label="Filter glossary by category"
-          className="flex flex-wrap items-center gap-1 rounded-md bg-[#ECEBE6] p-1"
+          className="tactile-inset flex flex-wrap items-center gap-1 rounded-xl p-1.5"
         >
           {GLOSSARY_CATEGORIES.map((cat) => {
             const active = activeCategory === cat.id;
@@ -332,11 +359,9 @@ export function GlossaryView({
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`rounded px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-                  active
-                    ? 'bg-white text-[#181A1B] shadow-xs'
-                    : 'text-[#565B61] hover:text-[#181A1B]'
+                onClick={() => updateState({ activeCategory: cat.id })}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-all ${
+                  active ? 'tactile-btn-teal' : 'text-[#676156] hover:text-[#2B2824]'
                 }`}
               >
                 {cat.label}
@@ -345,27 +370,29 @@ export function GlossaryView({
           })}
         </div>
 
-        <p className="font-mono text-xs tabular-nums text-[#565B61]">
+        <p className="font-mono text-xs font-semibold tabular-nums text-[#676156]">
           Showing {filteredTerms.length} of {AECO_GLOSSARY.length} terms
         </p>
       </div>
 
       {/* Glossary Entries Grid */}
       {filteredTerms.length === 0 ? (
-        <div className="rounded-lg border border-[#E3E2DC] bg-white px-6 py-12 text-center">
-          <p className="text-sm font-medium text-[#181A1B]">
+        <div className="tactile-raised rounded-2xl px-6 py-12 text-center">
+          <p className="text-sm font-semibold text-[#2B2824]">
             No AECO terms match your current filters.
           </p>
           <button
             type="button"
-            onClick={() => {
-              setSearchQuery('');
-              setActiveCategory('all');
-              setPhaseFilter('ALL');
-            }}
-            className="mt-3 text-xs font-medium text-[#1D4ED8] cursor-pointer hover:underline"
+            onClick={() =>
+              updateState({
+                searchQuery: '',
+                activeCategory: 'all',
+                phaseFilter: 'ALL',
+              })
+            }
+            className="tactile-btn-teal mt-4 rounded-full px-4 py-2 text-xs font-semibold cursor-pointer"
           >
-            Reset glossary filters
+            Reset Glossary Filters
           </button>
         </div>
       ) : (
@@ -381,33 +408,34 @@ export function GlossaryView({
             return (
               <article
                 key={entry.id}
-                className="flex flex-col justify-between rounded-lg border border-[#E3E2DC] bg-white p-5"
+                className="tactile-raised-sm flex flex-col justify-between rounded-2xl p-5"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-xs text-[#565B61]">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B655B]">
                         {entry.acronym && (
-                          <>
-                            <span className="font-mono font-semibold text-[#1D4ED8]">
-                              {entry.acronym}
-                            </span>
-                            <span className="mx-1.5" aria-hidden="true">·</span>
-                          </>
+                          <span className="rounded-full bg-[#0F5E62] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#FAF8F2]">
+                            {entry.acronym}
+                          </span>
                         )}
-                        <span>{categoryLabel}</span>
-                        <span className="mx-1.5" aria-hidden="true">·</span>
-                        <span className="font-mono">{entry.phases.join(' / ')}</span>
-                      </p>
-                      <h2 className="mt-1 text-base font-semibold text-[#181A1B]">{entry.term}</h2>
+                        <span className="font-medium">{categoryLabel}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono text-[11px]">{entry.phases.join(' / ')}</span>
+                      </div>
+                      <h2 className="mt-2 text-base font-bold text-[#2B2824]">{entry.term}</h2>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => toggleItem(entry.id)}
                       aria-expanded={isExpanded}
-                      aria-label={isExpanded ? `Collapse practice notes for ${entry.term}` : `Expand practice notes for ${entry.term}`}
-                      className="rounded p-1.5 text-[#565B61] shrink-0 cursor-pointer hover:bg-[#F0EFEA] hover:text-[#181A1B]"
+                      aria-label={
+                        isExpanded
+                          ? `Collapse practice notes for ${entry.term}`
+                          : `Expand practice notes for ${entry.term}`
+                      }
+                      className="tactile-btn-ivory flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#0F5E62] cursor-pointer"
                     >
                       {isExpanded ? (
                         <ChevronUp className="h-4 w-4" />
@@ -417,31 +445,31 @@ export function GlossaryView({
                     </button>
                   </div>
 
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#383C40]">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#45413B]">
                     {entry.plainDefinition}
                   </p>
 
                   {isExpanded && (
-                    <div className="mt-3.5 rounded-md border border-[#ECEBE6] bg-[#FAF9F6] p-3.5">
-                      <p className="text-[11px] font-semibold text-[#181A1B]">
+                    <div className="tactile-inset mt-3.5 rounded-xl p-3.5">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#0F5E62]">
                         In Practice on Large Projects
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#565B61]">
+                      <p className="mt-1 text-xs leading-relaxed text-[#4A453E]">
                         {entry.inPractice}
                       </p>
                     </div>
                   )}
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#ECEBE6] pt-3 text-xs">
-                  <div className="flex flex-wrap items-center gap-1.5 text-[#565B61]">
-                    <span>Roles:</span>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#DFD7C8] pt-3 text-xs">
+                  <div className="flex flex-wrap items-center gap-1.5 text-[#6B655B]">
+                    <span className="font-medium">Roles:</span>
                     {entry.relatedRoles.map((code) => (
                       <button
                         key={code}
                         type="button"
                         onClick={() => onOpenRoleByCode(code)}
-                        className="rounded px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#181A1B] bg-[#F0EFEA] cursor-pointer transition-colors hover:bg-[#DBEAFE] hover:text-[#1D4ED8]"
+                        className="tactile-btn-ivory rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold cursor-pointer"
                       >
                         {code}
                       </button>
@@ -452,7 +480,7 @@ export function GlossaryView({
                     <button
                       type="button"
                       onClick={() => onOpenWorkflow(entry.relatedWorkflowId!)}
-                      className="inline-flex items-center gap-1 font-medium text-[#1D4ED8] whitespace-nowrap shrink-0 cursor-pointer hover:underline"
+                      className="tactile-btn-ivory inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold text-[#0F5E62] whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <span>Trace: {linkedWorkflowName}</span>
                       <ArrowRight className="h-3 w-3" aria-hidden="true" />

@@ -98,18 +98,18 @@ export function HtmlImportModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#181A1B]/55 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#2B2824]/55 p-4 backdrop-blur-[3px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="import-html-title"
     >
-      <div className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-[#E3E2DC] bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-[#E3E2DC] px-6 py-4">
+      <div className="tactile-raised flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#DFD7C8] px-6 py-4">
           <div>
-            <h2 id="import-html-title" className="text-lg font-semibold text-[#181A1B]">
+            <h2 id="import-html-title" className="text-lg font-bold text-[#2B2824]">
               Import Firm HTML Training Notes
             </h2>
-            <p className="mt-0.5 text-xs text-[#565B61]">
+            <p className="mt-0.5 text-xs text-[#676156]">
               Upload or paste an existing HTML document to extract clean text and attach it to any
               AECO role track.
             </p>
@@ -118,18 +118,18 @@ export function HtmlImportModal({
             type="button"
             onClick={onClose}
             aria-label="Close import modal"
-            className="rounded-md p-2 text-[#565B61] cursor-pointer hover:bg-[#F0EFEA] hover:text-[#181A1B]"
+            className="tactile-btn-ivory flex h-9 w-9 items-center justify-center rounded-full text-[#5F5A51] cursor-pointer"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4.5 w-4.5" />
           </button>
         </div>
 
         <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed border-[#C9C7BE] bg-[#F7F7F5] px-4 py-5 text-center transition-colors hover:border-[#1D4ED8] hover:bg-white">
-              <FileUp className="h-5 w-5 text-[#1D4ED8]" aria-hidden="true" />
-              <span className="text-sm font-medium text-[#181A1B]">Choose local HTML file</span>
-              <span className="text-xs text-[#565B61]">.html or .htm document</span>
+            <label className="tactile-inset flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#B5ADA0] px-4 py-5 text-center transition-colors hover:border-[#0F5E62]">
+              <FileUp className="h-5 w-5 text-[#0F5E62]" aria-hidden="true" />
+              <span className="text-sm font-semibold text-[#2B2824]">Choose local HTML file</span>
+              <span className="text-xs text-[#6B655B]">.html or .htm document</span>
               <input
                 type="file"
                 accept=".html,.htm,.txt"
@@ -138,15 +138,15 @@ export function HtmlImportModal({
               />
             </label>
 
-            <div className="flex flex-col justify-between rounded-md border border-[#E3E2DC] bg-[#F7F7F5] p-4">
-              <label htmlFor="target-role-select" className="text-xs font-medium text-[#565B61]">
+            <div className="tactile-inset flex flex-col justify-between rounded-xl p-4">
+              <label htmlFor="target-role-select" className="text-xs font-semibold text-[#5F5A51]">
                 Assign imported notes to role
               </label>
               <select
                 id="target-role-select"
                 value={targetRoleId}
                 onChange={(e) => setTargetRoleId(e.target.value)}
-                className="mt-2 w-full rounded-md border border-[#D4D3CC] bg-white px-3 py-2 text-sm text-[#181A1B]"
+                className="tactile-input mt-2 w-full rounded-xl px-3 py-2 text-sm text-[#2B2824]"
               >
                 {roles.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -154,14 +154,14 @@ export function HtmlImportModal({
                   </option>
                 ))}
               </select>
-              <p className="mt-2 text-xs text-[#565B61]">
+              <p className="mt-2 text-xs text-[#6B655B]">
                 Saved locally in your browser alongside the role’s modules.
               </p>
             </div>
           </div>
 
           <div>
-            <label htmlFor="paste-html-area" className="block text-xs font-medium text-[#565B61]">
+            <label htmlFor="paste-html-area" className="block text-xs font-semibold text-[#5F5A51]">
               Or paste raw HTML source directly
             </label>
             <textarea
@@ -170,14 +170,14 @@ export function HtmlImportModal({
               value={rawHtml}
               onChange={(e) => setRawHtml(e.target.value)}
               placeholder="Paste your existing HTML markup here..."
-              className="mt-1.5 w-full rounded-md border border-[#D4D3CC] bg-white p-3 font-mono text-xs text-[#181A1B] placeholder:text-[#8A8F94]"
+              className="tactile-input mt-1.5 w-full rounded-xl p-3 font-mono text-xs text-[#2B2824] placeholder:text-[#867F72]"
             />
-            <div className="mt-2 flex justify-end">
+            <div className="mt-2.5 flex justify-end">
               <button
                 type="button"
                 onClick={handleAnalyzePaste}
                 disabled={!rawHtml.trim()}
-                className="rounded-md border border-[#D4D3CC] bg-white px-4 py-2 text-xs font-medium text-[#181A1B] cursor-pointer transition-colors hover:bg-[#F0EFEA] disabled:cursor-not-allowed disabled:opacity-45"
+                className="tactile-btn-ivory rounded-full px-4 py-2 text-xs font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-45"
               >
                 Extract &amp; Preview Text
               </button>
@@ -185,11 +185,11 @@ export function HtmlImportModal({
           </div>
 
           {preview && (
-            <div className="rounded-md border border-[#E3E2DC] bg-[#F7F7F5] p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E3E2DC] pb-3">
+            <div className="tactile-inset rounded-xl p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D5CDBA] pb-3">
                 <div>
-                  <p className="text-sm font-semibold text-[#181A1B]">{preview.extractedTitle}</p>
-                  <p className="mt-0.5 text-xs text-[#047857] flex items-center gap-1.5">
+                  <p className="text-sm font-bold text-[#2B2824]">{preview.extractedTitle}</p>
+                  <p className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-[#0F6B54]">
                     <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Ready to attach to role workspace</span>
                   </p>
@@ -197,12 +197,12 @@ export function HtmlImportModal({
                 <button
                   type="button"
                   onClick={handleImport}
-                  className="rounded-md bg-[#1D4ED8] px-4 py-2 text-xs font-medium text-white cursor-pointer hover:bg-[#1E40AF]"
+                  className="tactile-btn-teal rounded-full px-4 py-2 text-xs font-semibold cursor-pointer"
                 >
                   Save to Role Workspace
                 </button>
               </div>
-              <pre className="mt-3 max-h-40 overflow-y-auto whitespace-pre-wrap font-sans text-xs leading-relaxed text-[#565B61]">
+              <pre className="mt-3 max-h-40 overflow-y-auto whitespace-pre-wrap font-sans text-xs leading-relaxed text-[#4F4A42]">
                 {preview.cleanText.slice(0, 1400)}
                 {preview.cleanText.length > 1400 ? '...' : ''}
               </pre>
@@ -210,11 +210,11 @@ export function HtmlImportModal({
           )}
 
           {importedNotes.length > 0 && (
-            <div className="border-t border-[#E3E2DC] pt-4">
-              <h3 className="text-xs font-semibold text-[#181A1B]">
+            <div className="border-t border-[#DFD7C8] pt-4">
+              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#7D7669]">
                 Saved Imported References ({importedNotes.length})
               </h3>
-              <ul className="mt-2.5 divide-y divide-[#E3E2DC] rounded-md border border-[#E3E2DC]">
+              <ul className="tactile-inset mt-2.5 divide-y divide-[#D5CDBA] rounded-xl">
                 {importedNotes.map((note) => {
                   const roleName =
                     roles.find((r) => r.id === note.targetRoleId)?.title || note.targetRoleId;
@@ -224,8 +224,8 @@ export function HtmlImportModal({
                       className="flex items-center justify-between gap-3 px-4 py-2.5 text-xs"
                     >
                       <div className="min-w-0">
-                        <p className="truncate font-medium text-[#181A1B]">{note.title}</p>
-                        <p className="text-[#565B61]">
+                        <p className="truncate font-semibold text-[#2B2824]">{note.title}</p>
+                        <p className="text-[#6B655B]">
                           {roleName} · {note.importedAt}
                         </p>
                       </div>
@@ -233,9 +233,9 @@ export function HtmlImportModal({
                         type="button"
                         onClick={() => onDeleteNote(note.id)}
                         aria-label={`Remove ${note.title}`}
-                        className="rounded p-1.5 text-[#565B61] cursor-pointer hover:bg-[#F0EFEA] hover:text-[#B91C1C]"
+                        className="tactile-btn-ivory rounded-full p-1.5 text-[#5F5A51] cursor-pointer hover:text-[#A84434]"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </li>
                   );

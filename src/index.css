@@ -5,16 +5,16 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #F7F7F5;
-  --color-surface: #FFFFFF;
-  --color-surface-subtle: #F0EFEA;
-  --color-hairline: #E3E2DC;
-  --color-ink: #181A1B;
-  --color-ink-muted: #565B61;
-  --color-blueprint: #1D4ED8;
-  --color-blueprint-dark: #1E40AF;
-  --color-ochre: #B45309;
-  --color-forest: #047857;
+  --color-canvas: #ECE7DC;
+  --color-surface: #F6F2E9;
+  --color-surface-subtle: #E4DDD0;
+  --color-hairline: #D8D0C0;
+  --color-ink: #2B2824;
+  --color-ink-muted: #5F5A51;
+  --color-blueprint: #0F5E62;
+  --color-blueprint-dark: #0C5357;
+  --color-ochre: #9A631B;
+  --color-forest: #0F6B54;
 }
 
 @layer base {
@@ -40,11 +40,12 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle architectural drafting grid for technical canvas stage */
+/* Subtle architectural drafting grid harmonized for warm vellum surfaces */
 .drafting-grid {
+  background-color: #E7E1D4;
   background-image:
-    linear-gradient(to right, rgba(24, 26, 27, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 26, 27, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(43, 40, 36, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43, 40, 36, 0.05) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -55,4 +56,145 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ==========================================================================
+   Warm Vellum + Tactile Ivory + Deep Architectural Teal Surface System
+   ========================================================================== */
+
+.tactile-canvas {
+  background-color: #ECE7DC;
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(255, 253, 248, 0.58) 0%, transparent 48%),
+    radial-gradient(circle at 86% 100%, rgba(188, 177, 156, 0.24) 0%, transparent 52%);
+  color: #2B2824;
+}
+
+.tactile-raised {
+  background: linear-gradient(180deg, #F8F5EE 0%, #EFEAE0 100%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    6px 8px 18px rgba(139, 128, 109, 0.24),
+    -4px -4px 12px rgba(255, 255, 255, 0.78);
+}
+
+.tactile-raised-sm {
+  background: linear-gradient(180deg, #F7F4EC 0%, #EEE9DF 100%);
+  border: 1px solid rgba(214, 206, 191, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    3px 5px 12px rgba(140, 129, 110, 0.2),
+    -3px -3px 8px rgba(255, 255, 255, 0.74);
+}
+
+.tactile-inset {
+  background: #E4DDD0;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 3px 3px 7px rgba(142, 131, 112, 0.34),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.86);
+}
+
+.tactile-inset-deep {
+  background: #DDD5C6;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 4px 4px 8px rgba(132, 120, 101, 0.38),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.76);
+}
+
+.tactile-row-active {
+  background: linear-gradient(180deg, #E2DACB 0%, #E8E1D4 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(136, 125, 106, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.tactile-btn-teal {
+  background: linear-gradient(180deg, #146E73 0%, #0C5357 100%);
+  color: #FAF8F2;
+  border: 1px solid #0A464A;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 5px 12px rgba(12, 83, 87, 0.28),
+    0 1px 2px rgba(12, 83, 87, 0.22);
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+.tactile-btn-teal:hover {
+  background: linear-gradient(180deg, #177B80 0%, #0E5E63 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 6px 14px rgba(12, 83, 87, 0.34),
+    0 1px 3px rgba(12, 83, 87, 0.24);
+}
+
+.tactile-btn-teal:active {
+  transform: translateY(1px);
+  background: linear-gradient(180deg, #0B4A4E 0%, #0E5C60 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(4, 34, 36, 0.45),
+    0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.tactile-btn-ivory {
+  background: linear-gradient(180deg, #F9F6EF 0%, #EAE4D7 100%);
+  color: #3A3630;
+  border: 1px solid rgba(196, 187, 171, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 4px 9px rgba(139, 128, 109, 0.22),
+    -2px -2px 6px rgba(255, 255, 255, 0.72);
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.tactile-btn-ivory:hover {
+  background: linear-gradient(180deg, #FCFBF7 0%, #EFEAE0 100%);
+  color: #0E5A5E;
+}
+
+.tactile-btn-ivory:active {
+  transform: translateY(1px);
+  background: #E5DFD3;
+  box-shadow:
+    inset 2px 2px 5px rgba(140, 129, 110, 0.34),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.8);
+}
+
+.tactile-input {
+  background: #EAE4D8;
+  border: 1px solid rgba(188, 179, 162, 0.78);
+  box-shadow:
+    inset 2px 3px 6px rgba(142, 131, 112, 0.28),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.85);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.tactile-input:focus-within,
+.tactile-input:focus {
+  background: #F4F0E7;
+  border-color: #126A6F;
+  box-shadow:
+    inset 1px 2px 4px rgba(142, 131, 112, 0.16),
+    0 0 0 3px rgba(18, 106, 111, 0.18),
+    0 0 14px rgba(18, 106, 111, 0.22);
+  outline: none;
+}
+
+.tactile-dial-cap {
+  background: radial-gradient(circle at 35% 30%, #FCFBF7 0%, #EFEAE0 62%, #E3DCCD 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    5px 6px 14px rgba(139, 128, 109, 0.34),
+    -4px -4px 10px rgba(255, 255, 255, 0.88),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+}
+
+.tactile-track-thumb {
+  background: linear-gradient(180deg, #FCFBF7 0%, #E7E1D4 100%);
+  border: 1px solid rgba(186, 176, 159, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 3px 6px rgba(130, 119, 100, 0.34);
 }
