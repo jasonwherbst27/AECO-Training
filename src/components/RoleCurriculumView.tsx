@@ -23,6 +23,10 @@ import { AECO_GLOSSARY } from '../data/aecoGlossary';
 import { AECO_WORKFLOWS } from '../data/aecoWorkflows';
 import { EditorialImage } from './EditorialImage';
 import { ImportedAecoNote } from './HtmlImportModal';
+import heroStudioImg from '../assets/images/hero_architecture_studio_1795812095901.jpg';
+import oacMeetingImg from '../assets/images/scene_oac_meeting_1795812098428.jpg';
+import bimCoordinationImg from '../assets/images/scene_bim_coordination_1795812097501.jpg';
+import constructionAdminImg from '../assets/images/scene_construction_admin_1795812096610.jpg';
 
 interface RoleCurriculumViewProps {
   selectedRoleId: string | null;
@@ -156,7 +160,7 @@ export function RoleCurriculumView({
 
         <div className="lg:col-span-5">
           <EditorialImage
-            src="/src/assets/images/hero_architecture_studio_1795812095901.jpg"
+            src={heroStudioImg}
             alt="Architecture studio drafting table with building scale model, elevation drawings, scale ruler, and material samples"
             caption="Studio-to-field discipline: aligning design intent, technical documentation, and construction administration."
             aspectClass="h-full min-h-[280px] rounded-lg"
@@ -353,7 +357,7 @@ export function RoleCurriculumView({
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           <div className="space-y-3">
             <EditorialImage
-              src="/src/assets/images/scene_oac_meeting_1795812098428.jpg"
+              src={oacMeetingImg}
               alt="Architect, engineer, and general contractor reviewing drawings and material samples around a conference table"
               aspectClass="aspect-[4/3] rounded-lg"
             />
@@ -371,7 +375,7 @@ export function RoleCurriculumView({
 
           <div className="space-y-3">
             <EditorialImage
-              src="/src/assets/images/scene_bim_coordination_1795812097501.jpg"
+              src={bimCoordinationImg}
               alt="Architectural workstation displaying isometric BIM structural and MEP coordination views"
               aspectClass="aspect-[4/3] rounded-lg"
             />
@@ -389,7 +393,7 @@ export function RoleCurriculumView({
 
           <div className="space-y-3">
             <EditorialImage
-              src="/src/assets/images/scene_construction_admin_1795812096610.jpg"
+              src={constructionAdminImg}
               alt="Construction Administrator in white hard hat inspecting exposed concrete and steel structure with rolled plans"
               aspectClass="aspect-[4/3] rounded-lg"
             />
