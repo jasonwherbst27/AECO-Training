@@ -202,8 +202,8 @@ export default function App() {
       <footer className="border-t border-[#E3E2DC] bg-[#F7F7F5]">
         <div className="mx-auto flex max-w-[1380px] flex-col items-start justify-between gap-4 px-6 py-6 text-xs text-[#565B61] sm:flex-row sm:items-center lg:px-10">
           <p>
-            StudioFrame AECO · Vendor-neutral architecture, engineering, construction &amp;
-            operations training curriculum.
+            StudioFrame AECO · Architecture, engineering, construction &amp; operations training
+            curriculum.
           </p>
           <div className="flex flex-wrap items-center gap-5">
             <button

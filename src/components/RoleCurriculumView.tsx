@@ -94,6 +94,11 @@ export function RoleCurriculumView({
       ),
     [completedModules]
   );
+  const internalRoleCount = useMemo(
+    () => AECO_ROLES.filter((role) => role.firmSide === 'Internal Firm Role').length,
+    []
+  );
+  const externalRoleCount = AECO_ROLES.length - internalRoleCount;
 
   if (selectedRole) {
     return (
@@ -118,16 +123,16 @@ export function RoleCurriculumView({
         <div className="flex flex-col justify-between rounded-lg border border-[#E3E2DC] bg-white p-8 lg:col-span-7 lg:p-10">
           <div>
             <p className="font-mono text-xs font-medium text-[#1D4ED8]">
-              Vendor-Neutral AECO Practice Curriculum
+              AECO Practice Curriculum
             </p>
             <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#181A1B] sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
               Every Role Across the Architecture &amp; AECO Project Lifecycle
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#565B61]">
-              Built around standard AIA agreements, CSI MasterFormat, and ISO 19650 workflows, with
-              no software vendor ties. Study Project Management and Construction Administration
-              alongside every studio, engineering, construction, and operations role an architecture
-              firm works with from Pre-Design through handover.
+              Built around U.S. AIA contracts, CSI MasterFormat, and NBIMS-US digital delivery
+              standards. Study Project Management and Construction Administration alongside every
+              studio, engineering, construction, and operations role an architecture firm works
+              with from Pre-Design through handover.
             </p>
           </div>
 
@@ -178,7 +183,9 @@ export function RoleCurriculumView({
           <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#181A1B]">
             {AECO_ROLES.length}
           </p>
-          <p className="mt-0.5 text-xs text-[#565B61]">8 Internal · 4 External</p>
+          <p className="mt-0.5 text-xs text-[#565B61] tabular-nums">
+            {internalRoleCount} Internal · {externalRoleCount} External
+          </p>
         </div>
         <div className="p-5">
           <p className="text-xs text-[#565B61]">Interactive Workflows</p>
@@ -192,7 +199,7 @@ export function RoleCurriculumView({
           <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#181A1B]">
             {AECO_GLOSSARY.length}
           </p>
-          <p className="mt-0.5 text-xs text-[#565B61]">AIA · CSI · ISO 19650 · IBC</p>
+          <p className="mt-0.5 text-xs text-[#565B61]">AIA · CSI · NBIMS-US · IBC</p>
         </div>
         <div className="p-5">
           <p className="text-xs text-[#565B61]">Training Progress</p>
@@ -382,10 +389,10 @@ export function RoleCurriculumView({
             <div>
               <p className="text-xs text-[#565B61]">BIM Manager · PA · Spec Writer · Consultants</p>
               <h3 className="mt-1 text-base font-semibold text-[#181A1B]">
-                Common Data Environment &amp; Clash Control
+                Shared Project Hub &amp; Clash Control
               </h3>
               <p className="mt-1 text-sm text-[#565B61]">
-                Vendor-neutral ISO 19650 model exchanges uniting architectural detailing, structural
+                NBIMS-US and AIA G202 model exchanges uniting architectural detailing, structural
                 framing, MEP systems, and COBie asset data.
               </p>
             </div>
@@ -734,7 +741,7 @@ function RoleDetailWorkspace({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-base font-semibold text-[#181A1B]">{note.title}</h3>
                     <span className="text-xs text-[#565B61]">
-                      Imported {note.importedAt} · {note.strippedCount} vendor references stripped
+                      Imported {note.importedAt}
                     </span>
                   </div>
                   <p className="whitespace-pre-wrap text-sm leading-relaxed text-[#565B61]">

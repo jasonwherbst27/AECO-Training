@@ -65,7 +65,7 @@ export interface RaciMatrixRow {
 }
 
 export const WORKFLOW_GROUPS: { id: 'all' | WorkflowGroup; label: string }[] = [
-  { id: 'all', label: 'All Workflows (14)' },
+  { id: 'all', label: 'All Workflows (18)' },
   { id: 'predesign-design', label: 'Pre-Design & Design' },
   { id: 'bidding-permits', label: 'Permits & Bidding' },
   { id: 'construction-admin', label: 'Construction Admin' },
@@ -146,9 +146,9 @@ export const AECO_WORKFLOWS: AecoWorkflow[] = [
         actorRole: 'Commissioning Agent & Facility Manager',
         actionSummary:
           'CxA and FM review energy targets, metering rules, campus equipment standards, and COBie/CMMS asset requirements so operations criteria enter the design brief early.',
-        documentArtifact: 'OPR Review Comments & EIR Input',
+        documentArtifact: 'OPR Review Comments & Owner BIM/FM Input',
         typicalSla: 'Weeks 4 to 6',
-        standardReference: 'ASHRAE Guideline 0 / ISO 19650-2',
+        standardReference: 'ASHRAE Guideline 0 / NBIMS-US',
         riskTrap:
           'Leaving Facility Management out of Pre-Design results in proprietary controls or inaccessible equipment rooms on day one.',
         inputs: ['Draft OPR', 'Campus FM standards'],
@@ -272,7 +272,7 @@ export const AECO_WORKFLOWS: AecoWorkflow[] = [
     phaseRange: 'DD to CA Phases',
     typicalCycleTime: 'Weekly / Bi-Weekly Cycle',
     overview:
-      'Run structured ISO 19650 model exchanges inside a Common Data Environment (CDE) so structural steel, gravity piping, ducts, and architectural ceilings fit before field work starts.',
+      'Run structured model exchanges inside a shared project hub (per AIA E203/G202 and NBIMS-US) so structural steel, gravity piping, ducts, and architectural ceilings fit before field work starts.',
     steps: [
       {
         stepNumber: 1,
@@ -280,29 +280,29 @@ export const AECO_WORKFLOWS: AecoWorkflow[] = [
         actorLane: 'design-tech',
         actorRole: 'BIM / VDC Manager',
         actionSummary:
-          'BIM Manager publishes the BIM Execution Plan, configures CDE folders (WIP, Shared, Published, Archived), and locks Survey Point, Project Base Point, and levels.',
+          'BIM Manager publishes the BIM Execution Plan, configures shared cloud folders (Work-in-Progress, Coordination Exchange, Milestone Issue, Archive), and locks Survey Point, Project Base Point, and levels.',
         documentArtifact: 'Signed BIM Execution Plan (BEP) & Control File',
         typicalSla: 'Phase Kickoff',
-        standardReference: 'ISO 19650-2 / AIA E203',
+        standardReference: 'AIA E203 / G202 & NBIMS-US',
         riskTrap:
           'Starting modeling before every consultant acquires identical shared coordinates breaks federation and field layout.',
-        inputs: ['Owner EIR', 'Civil site datum'],
-        outputs: ['Verified coordinate control file & LOD Matrix'],
+        inputs: ['Owner BIM Standards', 'Civil site datum'],
+        outputs: ['Verified coordinate control file & AIA G202 LOD Matrix'],
       },
       {
         stepNumber: 2,
-        title: 'Discipline Work-in-Progress to Shared Upload',
+        title: 'Discipline Work-in-Progress to Coordination Exchange',
         actorLane: 'consultants',
         actorRole: 'Structural & MEPFP Model Leads',
         actionSummary:
-          'Each consultant audits model health (warnings, worksets, naming) and publishes clean discipline models to the CDE Shared zone on the scheduled weekly exchange day.',
+          'Each consultant audits model health (warnings, worksets, naming) and publishes clean discipline models to the shared coordination folder on the scheduled weekly exchange day.',
         documentArtifact: 'Weekly Shared Discipline Models (Native + IFC)',
         typicalSla: 'Weekly (Day 1)',
-        standardReference: 'ISO 19650 CDE State: Shared',
+        standardReference: 'AIA G201 / BIM Execution Plan',
         riskTrap:
           'Uploading uncleaned models containing stray 2D imports or placeholder boxes generates thousands of false clashes.',
         inputs: ['Updated discipline design models'],
-        outputs: ['Checked Shared models in CDE'],
+        outputs: ['Checked models published to Shared Project Hub'],
       },
       {
         stepNumber: 3,
@@ -617,7 +617,7 @@ export const AECO_WORKFLOWS: AecoWorkflow[] = [
         riskTrap:
           'Using vague language ("looks okay" or "proceed as discussed") instead of binding contract-document citations.',
         inputs: ['Unified response draft', 'Cost/schedule guardrail check'],
-        outputs: ['Closed RFI transmitted to GC & logged in CDE'],
+        outputs: ['Closed RFI transmitted to GC & logged in Project Portal'],
       },
       {
         stepNumber: 6,
@@ -662,7 +662,7 @@ export const AECO_WORKFLOWS: AecoWorkflow[] = [
         riskTrap:
           'Submitting unreviewed vendor brochures or hiding a material substitution inside a shop drawing without flagging it.',
         inputs: ['Contract Docs', 'Field measurements', 'Delegated PE seal if required'],
-        outputs: ['Verified submittal uploaded to CDE Submittal Register'],
+        outputs: ['Verified submittal uploaded to Project Submittal Register'],
       },
       {
         stepNumber: 2,
@@ -946,7 +946,7 @@ export const AECO_WORKFLOWS: AecoWorkflow[] = [
         standardReference: 'CSI Division 01 31 19',
         riskTrap:
           'Walking into an OAC meeting without pre-distributed logs turns the hour into status reading instead of decision making.',
-        inputs: ['Subcontractor look-aheads', 'CDE logs'],
+        inputs: ['Subcontractor look-aheads', 'Project RFI & Submittal logs'],
         outputs: ['Focused OAC agenda targeting critical bottlenecks'],
       },
       {
@@ -1292,22 +1292,22 @@ export const AECO_WORKFLOWS: AecoWorkflow[] = [
     phaseRange: 'PD to OP Lifecycle',
     typicalCycleTime: 'Full Lifecycle + 12 Mos Ops',
     overview:
-      'Deliver a building that actually runs as designed: connect Owner EIR and BIM data through TAB, Functional Performance Testing, CMMS handover, seasonal tests, and the 10-month warranty review.',
+      'Deliver a building that actually runs as designed: connect Owner BIM/FM requirements through TAB, Functional Performance Testing, CMMS handover, seasonal tests, and the 10-month warranty review.',
     steps: [
       {
         stepNumber: 1,
-        title: 'Exchange Information Requirements (EIR)',
+        title: 'Owner BIM & Asset Data Requirements',
         actorLane: 'owner',
         actorRole: 'Owner & Facility Management',
         actionSummary:
           'Owner and FM define what digital asset data, room numbering standards, and CMMS/COBie fields will be needed on day one of building operations.',
-        documentArtifact: 'Owner EIR & Asset Information Requirements (AIR)',
+        documentArtifact: 'Owner BIM Requirements & COBie Data Spec',
         typicalSla: 'Pre-Design',
-        standardReference: 'ISO 19650-2',
+        standardReference: 'AIA E203 / G202 & NBIMS-US',
         riskTrap:
           'Asking vaguely for "a LOD 500 BIM model" without defining actual maintainable asset parameters, creating expensive, unusable geometry.',
         inputs: ['FM CMMS database schema', 'Campus space standards'],
-        outputs: ['Measurable EIR attached to design & construction contracts'],
+        outputs: ['Measurable BIM & COBie spec attached to design & construction contracts'],
       },
       {
         stepNumber: 2,
@@ -1318,10 +1318,10 @@ export const AECO_WORKFLOWS: AecoWorkflow[] = [
           'Design team aligns room numbers and maintainable equipment tags (AHU-1, VAV-204, P-1) across BIM models, schedules, and specifications through LOD 300.',
         documentArtifact: 'Coordinated LOD 300 Models & Equipment Schedules',
         typicalSla: 'SD to CD',
-        standardReference: 'ISO 19650 / COBie',
+        standardReference: 'NBIMS-US / COBie',
         riskTrap:
           'Inconsistent room numbers across Architectural plans, MEP schedules, and door hardware, which breaks downstream FM databases.',
-        inputs: ['Owner EIR', 'Equipment schedules'],
+        inputs: ['Owner BIM Requirements', 'Equipment schedules'],
         outputs: ['Consistent asset IDs ready for trade population'],
       },
       {
@@ -1348,7 +1348,7 @@ export const AECO_WORKFLOWS: AecoWorkflow[] = [
           'CxA executes live Functional Performance Tests across HVAC, lighting, controls, and emergency power; FM validates recorded operator training and imports COBie/IFC data into CMMS.',
         documentArtifact: 'Final Cx Report, Systems Manual & Live CMMS Asset DB',
         typicalSla: 'Closeout',
-        standardReference: 'ASHRAE Guideline 0 / ISO 19650-3',
+        standardReference: 'ASHRAE Guideline 0 / NBIMS-US COBie',
         riskTrap:
           'Releasing final contractor retainage before testing whether the handover files actually import cleanly into the Owner’s CMMS.',
         inputs: ['TAB Report', 'As-built IFC/COBie export', 'O&M Manuals'],
@@ -1368,6 +1368,366 @@ export const AECO_WORKFLOWS: AecoWorkflow[] = [
           'Forgetting the 10-month review lets latent roof leaks, door closers, or seasonal control bugs slip past the Contractor’s free 1-year correction window.',
         inputs: ['FM work-order log', 'BMS trend data', 'Substantial Completion date'],
         outputs: ['Warranty repairs completed prior to Month 12'],
+      },
+    ],
+  },
+
+  // 15. DRAWING & SHEET LITERACY WALKTHROUGH
+  {
+    id: 'drawing-sheet-literacy',
+    title: 'Reading a Construction Drawing Set: Index to Detail & Spec',
+    shortTitle: 'Drawing & Sheet Literacy',
+    group: 'predesign-design',
+    groupLabel: 'Pre-Design & Design',
+    phaseRange: 'SD to CA',
+    typicalCycleTime: 'Daily Studio & Field Skill',
+    overview:
+      'Trace how newcomers and experienced reviewers move through a 400-sheet drawing set from the G001 Sheet Index and Title Block down to structural gridlines, section bubbles, enlarged details, schedules, and CSI specifications.',
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Title Block, Issue Status & G001 Sheet Index',
+        actorLane: 'design-tech',
+        actorRole: 'Job Captain & Project Architect',
+        actionSummary:
+          'Start on Cover/G001 to verify the Sheet Index, discipline prefixes (G, C, L, A, I, S, M, E, P, FP), and the latest Revision Delta date in the Title Block before reading any plan.',
+        documentArtifact: 'G001 Cover / Sheet Index & Title Block',
+        typicalSla: 'Step 1 Check',
+        standardReference: 'U.S. National CAD Standard (NCS)',
+        riskTrap:
+          'Reviewing or quoting from an outdated Permit Set PDF instead of checking the Title Block issue status and revision table for the latest Conformed IFC or Addendum sheet.',
+        inputs: ['Current drawing set', 'Drawing Issue Register'],
+        outputs: ['Confirmed current sheet list & discipline map'],
+      },
+      {
+        stepNumber: 2,
+        title: 'Floor Plan, North Arrow, Gridlines & Match Lines',
+        actorLane: 'design-tech',
+        actorRole: 'Architectural Designer / Job Captain',
+        actionSummary:
+          'Locate the target room using structural gridlines (e.g., Grid C-4), verify the True/Project North arrow, and follow Match Lines when large floor plates split across Sector A, B, and C sheets.',
+        documentArtifact: 'Overall & Sector Floor Plans (A100 Series)',
+        typicalSla: 'Macro Orientation',
+        standardReference: 'NCS Module 1 / Graphic Standards',
+        riskTrap:
+          'Scaling dimensions with a ruler off a half-size printed PDF instead of reading written dimension strings or verifying graphic scales and NTS notes.',
+        inputs: ['Sheet A100-series plans', 'Structural grid S100 overlay'],
+        outputs: ['Exact spatial coordinates & partition tags'],
+      },
+      {
+        stepNumber: 3,
+        title: 'Building Sections, Wall Sections & Elevation Callouts',
+        actorLane: 'consultants',
+        actorRole: 'Project Architect & Structural / MEP Engineers',
+        actionSummary:
+          'Follow the Section Cut arrow and callout bubble (for example, "2 / A301" means Section 2 on Sheet A301) to read vertical floor-to-floor heights, slab edges, ceiling plenums, and structural beam depths.',
+        documentArtifact: 'Building & Wall Sections (A300 / S300 Series)',
+        typicalSla: 'Vertical Coordination',
+        standardReference: 'CSI Uniform Drawing System (UDS)',
+        riskTrap:
+          'Reading a floor plan in isolation without checking the reflected ceiling plan (A120s) and building section, missing soffit drops or sloped roofs.',
+        inputs: ['Plan section tags', 'Reflected Ceiling Plan', 'Structural sections'],
+        outputs: ['Verified vertical clearances & assembly stack-ups'],
+      },
+      {
+        stepNumber: 4,
+        title: 'Enlarged Details, Keynotes & Revision Clouds',
+        actorLane: 'ca',
+        actorRole: 'CA Lead & Field Superintendent',
+        actionSummary:
+          'Zoom into large-scale details (A500 series at 1-1/2" or 3" = 1\'-0") to check flashing laps, sealant joints, and fastener spacing. Inspect every Revision Cloud and numbered Delta triangle for post-bid changes.',
+        documentArtifact: 'Enlarged Details (A500s) & Clouded Revisions',
+        typicalSla: 'Detail Verification',
+        standardReference: 'NCS Annotation & Revision Clouds',
+        riskTrap:
+          'Missing a small numbered Keynote or Delta-3 Revision Cloud inside an enlarged window-head detail, causing the trade to build the superseded detail.',
+        inputs: ['Detail callout bubbles', 'Keynote legend', 'Addendum / ASI deltas'],
+        outputs: ['Verified buildable detail & current revision scope'],
+      },
+      {
+        stepNumber: 5,
+        title: 'Schedules & CSI Project Manual Cross-Check',
+        actorLane: 'gc',
+        actorRole: 'GC Project Engineer, Spec Writer & Trades',
+        actionSummary:
+          'Cross-reference plan tags (Door 204A, Wall Type P3, Finish CPT-2) against the A600-series Schedules, then open the matching CSI MasterFormat specification section for product grade, testing, and warranty rules.',
+        documentArtifact: 'Door / Finish / Equipment Schedules + CSI Spec Section',
+        typicalSla: 'Complete Scope Read',
+        standardReference: 'CSI MasterFormat / AIA A201 §1.2',
+        riskTrap:
+          'Assuming drawings tell the whole story; drawings show where and how much, while the Project Manual specs define material quality, performance tests, and submittals.',
+        inputs: ['Plan tags', 'A600-series schedules', 'CSI Project Manual'],
+        outputs: ['Complete, coordinated reading of Contract Documents'],
+      },
+    ],
+  },
+
+  // 16. PIM, TRANSMITTALS & DOCUMENT CONTROL
+  {
+    id: 'pim-document-control',
+    title: 'Project Information Management (PIM), Transmittals & Record Archive',
+    shortTitle: 'PIM & Document Control',
+    group: 'predesign-design',
+    groupLabel: 'Pre-Design & Design',
+    phaseRange: 'PD to OP',
+    typicalCycleTime: 'Continuous Project Lifecycle',
+    overview:
+      'Control project records across design and construction through standardized naming, shared email filing, numbered transmittals, drawing issue registers, action-item tracking, and legal retention.',
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'PIM Directory Setup & File Naming Protocol',
+        actorLane: 'design-tech',
+        actorRole: 'Document Controller & BIM Manager',
+        actionSummary:
+          'Configure the project folder taxonomy, shared portal access roles, and file-naming conventions at Pre-Design kickoff so internal staff and external consultants upload clean, predictable filenames.',
+        documentArtifact: 'PIM Setup Guide & Portal Permission Matrix',
+        typicalSla: 'Week 1 (Kickoff)',
+        standardReference: 'AIA G201 / U.S. NCS',
+        riskTrap:
+          'Allowing ad-hoc personal folders and vague filenames like "Revised_Plan_v2_FINAL.pdf", which causes bidders or field crews to pull superseded drawings.',
+        inputs: ['Project number', 'Team roster', 'Owner portal requirements'],
+        outputs: ['Structured project workspace & access controls'],
+      },
+      {
+        stepNumber: 2,
+        title: 'Project Email Filing & Action-Item Logging',
+        actorLane: 'ca',
+        actorRole: 'Document Controller, PM & CA Lead',
+        actionSummary:
+          'File substantive project emails (Owner directions, consultant confirmations, code clarifications) out of personal inboxes into the shared project archive and log open follow-ups in the Action-Item Log.',
+        documentArtifact: 'Filed Project Email Archive & Action-Item Log',
+        typicalSla: 'Daily / Weekly',
+        standardReference: 'Firm PIM Standard',
+        riskTrap:
+          'Leaving critical Owner scope decisions buried inside one employee’s inbox who later rotates off the project or leaves the firm.',
+        inputs: ['Project correspondence', 'Design & OAC meeting notes'],
+        outputs: ['Searchable shared correspondence record & owned action items'],
+      },
+      {
+        stepNumber: 3,
+        title: 'Formal Transmittal Issuance & Receipt Confirmation',
+        actorLane: 'ca',
+        actorRole: 'Document Controller & Project Manager',
+        actionSummary:
+          'Package every external deliverable (SD/DD/CD sets, Permit submissions, Addenda, ASIs, BIM exchanges) with a numbered Formal Transmittal listing exact files, revision numbers, recipients, and issue purpose.',
+        documentArtifact: 'Numbered Transmittal (AIA G810) & Download Receipt',
+        typicalSla: 'Every Formal Issue',
+        standardReference: 'AIA G810 (Transmittal)',
+        riskTrap:
+          'Dropping revised PDFs into a shared drive without a formal transmittal or recipient receipt, making it impossible to prove when the contractor received the change.',
+        inputs: ['QA-checked sheets & specs', 'Distribution list'],
+        outputs: ['Timestamped transmittal record & delivery proof'],
+      },
+      {
+        stepNumber: 4,
+        title: 'Master Drawing Issue Register & Revision Control',
+        actorLane: 'design-tech',
+        actorRole: 'Document Controller & Job Captain',
+        actionSummary:
+          'Update the Master Drawing Issue Register grid for every sheet revision so any team member can see at a glance which sheets changed in Permit, Addendum 1, IFC, or ASI-06.',
+        documentArtifact: 'Master Drawing Issue Register',
+        typicalSla: 'Synced at Every Release',
+        standardReference: 'Drawing Revision Matrix',
+        riskTrap:
+          'Issuing isolated sketch PDFs without updating the sheet register, leaving the field team unsure whether the base sheet or a later sketch governs.',
+        inputs: ['Sheet index', 'Clouded revision dates & deltas'],
+        outputs: ['Single source of truth for current sheet revisions'],
+      },
+      {
+        stepNumber: 5,
+        title: 'Read-Only Closeout Archive & Legal Hold Compliance',
+        actorLane: 'owner',
+        actorRole: 'Document Controller, PIC & Firm Risk Manager',
+        actionSummary:
+          'Compile a complete, read-only Project Closeout Archive at completion (contracts, IFC set, RFIs, submittals, Change Orders, field photos, filed emails) and lock it for the full state Statute of Repose or any Legal Hold.',
+        documentArtifact: 'Read-Only Closeout Archive & Retention Log',
+        typicalSla: 'Closeout + 7 to 12 Years',
+        standardReference: 'Statute of Repose / E&O Retention',
+        riskTrap:
+          'Purging project email servers or cloud workspaces after 2 years while state Statutes of Repose remain active for 10 years.',
+        inputs: ['All closed logs', 'Executed contracts', 'Final CO & closeout records'],
+        outputs: ['Defensible long-term legal & institutional archive'],
+      },
+    ],
+  },
+
+  // 17. RENOVATION & OCCUPIED-CAMPUS CONSTRUCTION
+  {
+    id: 'renovation-occupied-phasing',
+    title: 'Occupied-Campus Renovation: Hazmat, ICRA, Shutdowns & Phased Occupancy',
+    shortTitle: 'Occupied Renovation & ICRA',
+    group: 'construction-admin',
+    groupLabel: 'Construction Admin',
+    phaseRange: 'PD to CA',
+    typicalCycleTime: 'Phased Multi-Month Execution',
+    overview:
+      'Execute complex renovations inside live hospitals, universities, laboratories, and offices without disrupting adjacent occupants, patient safety, or critical campus utilities.',
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Phase I/II ESA & Hazardous Material Abatement',
+        actorLane: 'owner',
+        actorRole: 'Owner Environmental Consultant & Abatement Contractor',
+        actionSummary:
+          'Before demolition starts, the Owner completes Phase I/II Environmental Site Assessments and asbestos/lead/PCB surveys; licensed abatement crews remove hazardous materials and issue third-party air-clearance certificates.',
+        documentArtifact: 'Phase I/II ESA & Hazmat Air Clearance Certificate',
+        typicalSla: 'Pre-Demolition',
+        standardReference: 'EPA AHERA / OSHA 1926.1101',
+        riskTrap:
+          'Letting demolition crews open walls in pre-1980 buildings before verifying written hazmat clearance, triggering immediate OSHA shutdowns and remediation claims.',
+        inputs: ['Existing building records', 'Bulk material lab sampling'],
+        outputs: ['Cleared work zone safe for selective demolition'],
+      },
+      {
+        stepNumber: 2,
+        title: 'Existing Conditions Verification & Selective Probe',
+        actorLane: 'design-tech',
+        actorRole: 'Project Architect, Engineers & GC',
+        actionSummary:
+          'Run LiDAR laser scanning, above-ceiling probes, and slab X-ray/GPR scans prior to cutting concrete or locking fabrication dimensions, documenting deviations from old record drawings.',
+        documentArtifact: 'Point Cloud / Existing Conditions Verification Report',
+        typicalSla: 'DD to Early CA',
+        standardReference: 'LiDAR Scan-to-BIM / GPR Scanning',
+        riskTrap:
+          'Trusting 40-year-old paper blueprints as accurate; hidden post-tension cables, undocumented pipes, or out-of-plumb walls routinely require field adjustments.',
+        inputs: ['Legacy archive drawings', 'Laser scan & GPR survey'],
+        outputs: ['Verified as-existing geometry & conflict notices'],
+      },
+      {
+        stepNumber: 3,
+        title: 'ICRA Containment, Dust & Noise Controls',
+        actorLane: 'gc',
+        actorRole: 'GC Superintendent & Hospital Infection Control / FM',
+        actionSummary:
+          'Erect full-height hard barriers (Class III/IV ICRA in healthcare), install HEPA negative-air machines with continuous digital pressure monitors, tacky walk-off mats, and acoustic schedules for adjacent occupied zones.',
+        documentArtifact: 'Signed ICRA Permit & Daily Negative-Pressure Log',
+        typicalSla: 'Daily Monitoring',
+        standardReference: 'ASHE ICRA 2.0 / FGI Guidelines',
+        riskTrap:
+          'Positive airflow leaking construction dust (such as Aspergillus spores) into adjacent clinical corridors or active labs, forcing immediate clinical evacuation.',
+        inputs: ['ICRA Risk Matrix', 'Phasing plans', 'Facility rules'],
+        outputs: ['Inspected containment barrier & active work permit'],
+      },
+      {
+        stepNumber: 4,
+        title: '14-Day Utility Shutdown Request & Method of Procedure (MOP)',
+        actorLane: 'ops',
+        actorRole: 'GC MEP Lead, CA & Campus Facilities Engineering',
+        actionSummary:
+          'Submit a written Utility Shutdown Request at least 10 to 14 days ahead along with a step-by-step Method of Procedure (MOP) detailing exact isolation valves/breakers, backup power/water, duration, testing, and rollback plan.',
+        documentArtifact: 'Approved Utility Shutdown Permit & MOP',
+        typicalSla: '10 to 14 Days Advance Notice',
+        standardReference: 'Campus Facilities MOP Protocol',
+        riskTrap:
+          'Requesting a Friday shutdown on Thursday afternoon or closing the wrong unlabeled campus valve, knocking out an active data center or operating room.',
+        inputs: ['Valve/panel tracing', 'Off-hours work plan', 'FM sign-off'],
+        outputs: ['Safe, zero-incident utility tie-in & system restoration'],
+      },
+      {
+        stepNumber: 5,
+        title: 'Phased TCO, Swing-Space Move & Next-Phase Turnover',
+        actorLane: 'ca',
+        actorRole: 'CA Lead, AHJ Inspector, Owner & GC',
+        actionSummary:
+          'Inspect and commission Phase 1 for a Temporary Certificate of Occupancy (TCO), move live building occupants into the finished Swing Space, and release the vacated wing for Phase 2 demolition.',
+        documentArtifact: 'Phased TCO, Partial Substantial Completion & Move Schedule',
+        typicalSla: 'Phase Gate Milestones',
+        standardReference: 'IBC §111.3 (TCO) / AIA G704',
+        riskTrap:
+          'Failing to separate life-safety egress paths and active fire alarm zones between the newly occupied phase and the adjacent active construction zone.',
+        inputs: ['Partial commissioning', 'AHJ fire-marshal walk', 'Move logistics'],
+        outputs: ['Occupied Phase 1 & cleared site for Phase 2'],
+      },
+    ],
+  },
+
+  // 18. PUBLIC-SECTOR RULES, LENDER DRAWS & CONSTRUCTION CLAIMS
+  {
+    id: 'public-compliance-claims',
+    title: 'Public Rules, Lender Draw Audits & Construction Claims Resolution',
+    shortTitle: 'Public Rules & Claims',
+    group: 'quality-closeout',
+    groupLabel: 'Financials, QA & Closeout',
+    phaseRange: 'BN to OP',
+    typicalCycleTime: 'Monthly & Dispute-Triggered',
+    overview:
+      'Compare statutory public-sector requirements (prevailing wage, MWBE/DBE goals, open-bid laws, Buy America) and private lender draw inspections, then trace how constructive changes, acceleration, and delay claims are evaluated.',
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Public Open-Bid, MWBE/DBE & Buy America (BABA) Setup',
+        actorLane: 'owner',
+        actorRole: 'Public Agency / Spec Writer / GC Compliance Lead',
+        actionSummary:
+          'Establish open-bid "or equal" specifications (no unjustified sole-source specs), set MWBE/DBE/SBE subcontractor participation goals, and verify Buy America (BABA) domestic iron, steel, and manufactured product rules before bidding.',
+        documentArtifact: 'Public Bid Package, MWBE Plan & BABA Certifications',
+        typicalSla: 'CD & Bidding Phase',
+        standardReference: 'Public Bidding Statutes / BABA',
+        riskTrap:
+          'Writing proprietary single-brand specs on a publicly funded job without a documented statutory sole-source justification, triggering bid protests.',
+        inputs: ['Funding grant conditions', 'Division 00 procurement rules'],
+        outputs: ['Compliant public bid documents & trade participation plan'],
+      },
+      {
+        stepNumber: 2,
+        title: 'Certified Payroll (Davis-Bacon) & Lender Draw Inspection',
+        actorLane: 'ca',
+        actorRole: 'CA Lead, Compliance Officer & Construction Lender Inspector',
+        actionSummary:
+          'On public jobs, audit weekly Davis-Bacon / state prevailing-wage Certified Payrolls and MWBE payment reports before approving pay apps. On privately financed jobs, walk the site with the Construction Lender’s Draw Inspector to verify stored materials and % complete.',
+        documentArtifact: 'Certified Payrolls / Lender Draw Inspection Report',
+        typicalSla: 'Monthly Pay Cycle',
+        standardReference: 'Davis-Bacon Act (WH-347) / Lender Draw Audit',
+        riskTrap:
+          'Missing subcontractor certified payrolls or unverified off-site stored material receipts stalls monthly funding release for the entire project.',
+        inputs: ['G702/G703 Pay App', 'WH-347 payroll logs', 'Site walk verification'],
+        outputs: ['Cleared monthly funding disbursement'],
+      },
+      {
+        stepNumber: 3,
+        title: 'Constructive Change & Acceleration Early Notice',
+        actorLane: 'gc',
+        actorRole: 'General Contractor & CA Lead',
+        actionSummary:
+          'When field direction appears to add uncompensated work (Constructive Change) or an Owner refuses a justified time extension while demanding original completion (Constructive Acceleration), the Contractor must file written Notice of Claim within contractual time limits (often 21 days).',
+        documentArtifact: 'Formal Written Notice of Potential Claim',
+        typicalSla: 'Within 7 to 21 Days of Trigger',
+        standardReference: 'AIA A201 §15.1.3 (Notice of Claims)',
+        riskTrap:
+          'Informally pushing a contractor to work overtime without clarifying whether the Owner is funding Directed Acceleration or holding the contractor to recover their own self-inflicted delay.',
+        inputs: ['Daily field logs', 'RFI / ASI correspondence', 'CPM updates'],
+        outputs: ['Preserved formal notice & contemporaneous fact record'],
+      },
+      {
+        stepNumber: 4,
+        title: 'Forensic TIA, Concurrent Delay & Extended General Conditions Audit',
+        actorLane: 'ca',
+        actorRole: 'Initial Decision Maker (IDM), Scheduler & Cost Estimator',
+        actionSummary:
+          'Evaluate the Time Impact Analysis (TIA) against the baseline CPM schedule: separate Owner-caused compensable delay from Contractor-caused delay, identify Concurrent Delay (typically time-only, no extra money), and audit Extended General Conditions daily burn rates.',
+        documentArtifact: 'Delay & Quantum Evaluation Memo',
+        typicalSla: '14 to 30 Days',
+        standardReference: 'AACE RP 29R-03 / AIA A201 Art. 15',
+        riskTrap:
+          'Paying daily Extended General Conditions during a period when the Contractor had an independent concurrent critical-path delay of their own.',
+        inputs: ['Baseline & monthly CPM updates', 'Weather logs', 'Payroll / GC cost ledger'],
+        outputs: ['Objective entitlement & quantum recommendation'],
+      },
+      {
+        stepNumber: 5,
+        title: 'Claim Resolution: Bilateral Change Order, Mediation or Arbitration',
+        actorLane: 'owner',
+        actorRole: 'Owner, Principal-in-Charge, GC Executive & Counsel',
+        actionSummary:
+          'Resolve verified claims via bilateral Change Order with full accord-and-satisfaction release language, or escalate unresolved disputes through structured Mediation before Arbitration or Litigation.',
+        documentArtifact: 'Settlement Change Order / Mediation Agreement',
+        typicalSla: 'Prior to Final Payment',
+        standardReference: 'AIA A201 §15.3 (Mediation) & §15.4',
+        riskTrap:
+          'Signing a partial Change Order without clear reservation-of-rights or release language, leaving hidden cumulative-impact claims open until closeout.',
+        inputs: ['IDM decision', 'Audit backup', 'Executive negotiation'],
+        outputs: ['Closed dispute & final contractual release'],
       },
     ],
   },
@@ -1407,10 +1767,18 @@ export const RACI_MATRIX_ROWS: RaciMatrixRow[] = [
   {
     id: 'raci-3',
     phase: 'PD',
-    deliverable: 'BIM Execution Plan (BEP) & Common Data Environment Setup',
-    standardDoc: 'ISO 19650 / AIA E203',
-    handoffRule: 'BIM Manager authors the BEP and locks shared coordinates; PM enforces schedule compliance; Owner/FM confirm EIR/COBie fields.',
+    deliverable: 'BIM Execution Plan (BEP) & Shared Project Portal Setup',
+    standardDoc: 'AIA E203 / G202 & NBIMS-US',
+    handoffRule: 'BIM Manager authors the BEP and locks shared coordinates; PM enforces schedule compliance; Owner/FM confirm BIM and COBie fields.',
     assignments: { PIC: 'I', PM: 'A', DA: 'I', PA: 'C', BIM: 'R', SPEC: 'I', CA: 'I', OWN: 'C', ENG: 'C', GC: 'C', CX: 'C' },
+  },
+  {
+    id: 'raci-3b',
+    phase: 'PD',
+    deliverable: 'PIM Plan, Formal Transmittals & Master Drawing Issue Register',
+    standardDoc: 'AIA G201 / G810 & NCS',
+    handoffRule: 'PM is Accountable; Document Controller/PIM Coordinator sets up folder taxonomy, email filing, transmittal logs, and drawing issue registers across all phases.',
+    assignments: { PIC: 'I', PM: 'A', DA: 'I', PA: 'C', BIM: 'C', SPEC: 'I', CA: 'C', OWN: 'I', ENG: 'C', GC: 'C', CX: 'I' },
   },
   {
     id: 'raci-4',
@@ -1435,6 +1803,14 @@ export const RACI_MATRIX_ROWS: RaciMatrixRow[] = [
     standardDoc: 'UniFormat Estimate / VE Log',
     handoffRule: 'CMAR/Estimator prices the frozen DD set; PM coordinates VE workshops with DA/PA/Engineers; Owner selects accepted VE options before CDs.',
     assignments: { PIC: 'I', PM: 'R', DA: 'C', PA: 'C', BIM: 'I', SPEC: 'C', CA: 'I', OWN: 'A', ENG: 'C', GC: 'R', CX: 'C' },
+  },
+  {
+    id: 'raci-5c',
+    phase: 'DD',
+    deliverable: 'Interior Architecture, Custom Millwork & FF&E / OFCI Matrix',
+    standardDoc: 'I-Series / Div 09 & 12',
+    handoffRule: 'Interior Designer and PA align finishes, RCPs, and millwork while Owner confirms OFCI/OFOI procurement cut sheets for MEP rough-ins.',
+    assignments: { PIC: 'I', PM: 'A', DA: 'R', PA: 'R', BIM: 'C', SPEC: 'C', CA: 'I', OWN: 'C', ENG: 'C', GC: 'C', CX: '-' },
   },
   {
     id: 'raci-6',
@@ -1517,12 +1893,28 @@ export const RACI_MATRIX_ROWS: RaciMatrixRow[] = [
     assignments: { PIC: '-', PM: 'I', DA: '-', PA: 'C', BIM: 'C', SPEC: '-', CA: 'C', OWN: 'I', ENG: 'C', GC: 'A', CX: 'C' },
   },
   {
+    id: 'raci-10c',
+    phase: 'CA',
+    deliverable: 'Occupied-Campus ICRA, Hazmat Clearance & Utility Shutdown MOPs',
+    standardDoc: 'ASHE ICRA / Campus MOP',
+    handoffRule: 'Owner clears hazmat and approves shutdowns through Facilities; GC builds ICRA containment and drafts MOPs 14 days ahead; CA tracks compliance.',
+    assignments: { PIC: 'I', PM: 'C', DA: '-', PA: 'I', BIM: '-', SPEC: '-', CA: 'C', OWN: 'A', ENG: 'C', GC: 'R', CX: 'C' },
+  },
+  {
     id: 'raci-11',
     phase: 'CA',
     deliverable: 'Monthly Applications for Payment & Lien Waivers (G702/G703)',
     standardDoc: 'AIA G702 / G703',
     handoffRule: 'GC submits Pencil Copy and notarized billing with lien waivers; CA verifies observed progress and certifies payment; Owner disburses funds.',
     assignments: { PIC: 'I', PM: 'C', DA: '-', PA: '-', BIM: '-', SPEC: '-', CA: 'A', OWN: 'C', ENG: 'I', GC: 'R', CX: '-' },
+  },
+  {
+    id: 'raci-11b',
+    phase: 'CA',
+    deliverable: 'Public Prevailing Wage / MWBE Compliance & Lender Draw Reviews',
+    standardDoc: 'Davis-Bacon / BABA / Draw Audit',
+    handoffRule: 'GC submits certified payrolls, BABA certificates, and MWBE reports; Owner/Lender Inspector verify funding eligibility alongside CA pay certification.',
+    assignments: { PIC: 'I', PM: 'C', DA: '-', PA: '-', BIM: '-', SPEC: 'I', CA: 'C', OWN: 'A', ENG: '-', GC: 'R', CX: '-' },
   },
   {
     id: 'raci-12',
@@ -1552,7 +1944,7 @@ export const RACI_MATRIX_ROWS: RaciMatrixRow[] = [
     id: 'raci-14',
     phase: 'OP',
     deliverable: 'Commissioning Verification, TAB, O&M & COBie/CMMS Handover',
-    standardDoc: 'ISO 19650-3 / ASHRAE 0',
+    standardDoc: 'NBIMS-US COBie / ASHRAE 0',
     handoffRule: 'GC completes TAB and as-builts/O&Ms; CxA executes Functional Performance Tests; BIM Manager checks COBie export; Owner/FM ingests into CMMS.',
     assignments: { PIC: 'I', PM: 'I', DA: 'I', PA: 'I', BIM: 'C', SPEC: '-', CA: 'C', OWN: 'A', ENG: 'C', GC: 'R', CX: 'R' },
   },

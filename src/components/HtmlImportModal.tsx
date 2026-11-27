@@ -6,7 +6,6 @@ export interface ImportedAecoNote {
   title: string;
   targetRoleId: string;
   body: string;
-  strippedCount: number;
   importedAt: string;
 }
 
@@ -19,25 +18,13 @@ interface HtmlImportModalProps {
   onDeleteNote: (id: string) => void;
 }
 
-const VENDOR_PATTERNS: [RegExp, string][] = [
-  [/\bNewforma\s+Project\s+Center\b/gi, 'Project Information Management (PIM) / CDE'],
-  [/\bNewforma\s+Konekt\b/gi, 'Common Data Environment (CDE)'],
-  [/\bNewforma\s+Info\s+Exchange\b/gi, 'File Transfer / CDE Portal'],
-  [/\bInfo\s+Exchange\b/gi, 'CDE Exchange Portal'],
-  [/\bProject\s+Center\b/gi, 'Project Information System'],
-  [/\bNewforma['’]s\b/gi, 'the project system’s'],
-  [/\bNewforma\b/gi, 'AECO Project Delivery'],
-];
-
-function sanitizeVendorHtml(rawHtml: string): {
+function parseHtmlDraft(rawHtml: string): {
   extractedTitle: string;
   cleanText: string;
-  strippedCount: number;
 } {
   const parser = new DOMParser();
   const doc = parser.parseFromString(rawHtml, 'text/html');
 
-  // Remove script and style elements
   doc.querySelectorAll('script, style, noscript').forEach((el) => el.remove());
 
   const headingEl = doc.querySelector('h1, h2, title');
@@ -48,28 +35,13 @@ function sanitizeVendorHtml(rawHtml: string): {
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 
-  let strippedCount = 0;
-  for (const [pattern, replacement] of VENDOR_PATTERNS) {
-    const titleMatches = title.match(pattern);
-    if (titleMatches) {
-      strippedCount += titleMatches.length;
-      title = title.replace(pattern, replacement);
-    }
-    const bodyMatches = text.match(pattern);
-    if (bodyMatches) {
-      strippedCount += bodyMatches.length;
-      text = text.replace(pattern, replacement);
-    }
-  }
-
-  // Enforce strict no-em-dash rule on imported content
+  // Keep imported copy free of em dashes
   title = title.replace(/\s*\u2014\s*/g, ': ');
   text = text.replace(/\s*\u2014\s*/g, ', ');
 
   return {
     extractedTitle: title.slice(0, 120),
     cleanText: text.slice(0, 12000),
-    strippedCount,
   };
 }
 
@@ -86,7 +58,6 @@ export function HtmlImportModal({
   const [preview, setPreview] = useState<{
     extractedTitle: string;
     cleanText: string;
-    strippedCount: number;
   } | null>(null);
 
   if (!isOpen) return null;
@@ -98,14 +69,14 @@ export function HtmlImportModal({
     reader.onload = () => {
       const content = typeof reader.result === 'string' ? reader.result : '';
       setRawHtml(content);
-      setPreview(sanitizeVendorHtml(content));
+      setPreview(parseHtmlDraft(content));
     };
     reader.readAsText(file);
   };
 
   const handleAnalyzePaste = () => {
     if (!rawHtml.trim()) return;
-    setPreview(sanitizeVendorHtml(rawHtml));
+    setPreview(parseHtmlDraft(rawHtml));
   };
 
   const handleImport = () => {
@@ -115,7 +86,6 @@ export function HtmlImportModal({
       title: preview.extractedTitle,
       targetRoleId,
       body: preview.cleanText,
-      strippedCount: preview.strippedCount,
       importedAt: new Date().toLocaleDateString('en-US', {
         month: 'short',
         day: 'numeric',
@@ -137,10 +107,11 @@ export function HtmlImportModal({
         <div className="flex items-center justify-between border-b border-[#E3E2DC] px-6 py-4">
           <div>
             <h2 id="import-html-title" className="text-lg font-semibold text-[#181A1B]">
-              Import &amp; Sanitize Existing HTML Training Notes
+              Import Firm HTML Training Notes
             </h2>
             <p className="mt-0.5 text-xs text-[#565B61]">
-              Upload or paste your existing PM/CA HTML file to strip vendor references and attach clean AECO notes to any role.
+              Upload or paste an existing HTML document to extract clean text and attach it to any
+              AECO role track.
             </p>
           </div>
           <button
@@ -169,7 +140,7 @@ export function HtmlImportModal({
 
             <div className="flex flex-col justify-between rounded-md border border-[#E3E2DC] bg-[#F7F7F5] p-4">
               <label htmlFor="target-role-select" className="text-xs font-medium text-[#565B61]">
-                Assign imported content to role
+                Assign imported notes to role
               </label>
               <select
                 id="target-role-select"
@@ -184,7 +155,7 @@ export function HtmlImportModal({
                 ))}
               </select>
               <p className="mt-2 text-xs text-[#565B61]">
-                Automatically neutralizes vendor product terms into standard AECO / CDE language.
+                Saved locally in your browser alongside the role’s modules.
               </p>
             </div>
           </div>
@@ -208,7 +179,7 @@ export function HtmlImportModal({
                 disabled={!rawHtml.trim()}
                 className="rounded-md border border-[#D4D3CC] bg-white px-4 py-2 text-xs font-medium text-[#181A1B] cursor-pointer transition-colors hover:bg-[#F0EFEA] disabled:cursor-not-allowed disabled:opacity-45"
               >
-                Strip Vendor References &amp; Preview
+                Extract &amp; Preview Text
               </button>
             </div>
           </div>
@@ -220,9 +191,7 @@ export function HtmlImportModal({
                   <p className="text-sm font-semibold text-[#181A1B]">{preview.extractedTitle}</p>
                   <p className="mt-0.5 text-xs text-[#047857] flex items-center gap-1.5">
                     <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span className="tabular-nums">
-                      {preview.strippedCount} vendor reference{preview.strippedCount === 1 ? '' : 's'} neutralized into standard AECO language
-                    </span>
+                    <span>Ready to attach to role workspace</span>
                   </p>
                 </div>
                 <button
@@ -257,7 +226,7 @@ export function HtmlImportModal({
                       <div className="min-w-0">
                         <p className="truncate font-medium text-[#181A1B]">{note.title}</p>
                         <p className="text-[#565B61]">
-                          {roleName} · {note.importedAt} · {note.strippedCount} vendor terms cleaned
+                          {roleName} · {note.importedAt}
                         </p>
                       </div>
                       <button

@@ -1,6 +1,6 @@
 {
   "name": "StudioFrame AECO",
-  "description": "Vendor-neutral AECO role training, project delivery workflows, phase RACI matrices, and scenario labs for architecture firms.",
+  "description": "AECO role training, project delivery workflows, phase RACI matrices, glossary, and scenario labs for architecture firms.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

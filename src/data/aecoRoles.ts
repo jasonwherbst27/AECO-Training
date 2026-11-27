@@ -188,6 +188,24 @@ export const AECO_ROLES: AecoRole[] = [
         ],
         standardReferences: ['Conformed Set', 'CA Handoff Checklist', 'AIA A201'],
       },
+      {
+        id: 'pm-5',
+        title: '05. Firm Financial Health: Utilization, Multiplier & Earned Value',
+        durationMinutes: 12,
+        summary:
+          'Read the studio financial metrics that keep a design practice profitable across multi-year projects.',
+        keyTakeaways: [
+          'Utilization rate measures billable hours divided by total available hours; healthy production staff typically target 75% to 85%, while principals and PMs run lower due to business development and firm operations.',
+          'Net multiplier equals net operating revenue divided by direct labor cost. Tracking project-level effective multiplier catches fee erosion early while there is still time to adjust staffing or request an Additional Service.',
+          'Compare Earned Value (percent of drawing/deliverable work physically complete) against Fee Burn (percent of fee spent) every two weeks. Spending 60% of the CD fee when drawings are only 35% complete signals a looming write-off.',
+        ],
+        checklist: [
+          'Audit Work-in-Progress (WIP) and unbilled hours monthly before invoicing so over-budget phases do not hide on the books',
+          'Reconcile Earned Value against Fee Burn by discipline at every 25%, 50%, and 75% milestone',
+          'Review Aged Accounts Receivable (AR) past 60 days with accounting and follow up with the Owner before the next deliverable release',
+        ],
+        standardReferences: ['AIA Practice Management', 'Earned Value (EV)', 'Net Multiplier / WIP'],
+      },
     ],
     scenarios: [
       {
@@ -219,6 +237,38 @@ export const AECO_ROLES: AecoRole[] = [
             isCorrect: false,
             rationale:
               'Owners have the right to request program modifications; the PM’s role is to quantify impacts and structure an Additional Service Agreement rather than flatly refusing.',
+          },
+        ],
+      },
+      {
+        id: 'scen-pm-2',
+        roleId: 'project-manager',
+        roleTitle: 'Project Manager',
+        phase: 'CD',
+        situation:
+          'Halfway through Construction Documents, your accounting report shows the studio has burned 68% of the CD phase fee, yet the Project Architect estimates the sheet set is only 45% complete because the team has been re-studying lobby ceiling options.',
+        question: 'What is the strongest financial and project management response?',
+        options: [
+          {
+            id: 'a',
+            label: 'Wait until the 90% CD check set to see if the team catches up and write off any overage at the end of the phase.',
+            isCorrect: false,
+            rationale:
+              'Ignoring a 23-point gap between fee burn and earned value guarantees a large WIP write-off and late-phase overtime crunch.',
+          },
+          {
+            id: 'b',
+            label: 'Freeze optional lobby redesign immediately, check whether the extra studies were Owner-requested Additional Services, rebalance staffing to lower-rate production staff for routine sheets, and tighten weekly earned-value tracking.',
+            isCorrect: true,
+            rationale:
+              'Correct. Catching fee burn versus earned value mid-phase lets the PM stop scope creep, bill legitimate Additional Services, and adjust team mix before the budget collapses.',
+          },
+          {
+            id: 'c',
+            label: 'Tell staff to charge extra lobby hours to general studio overhead so the project multiplier looks better.',
+            isCorrect: false,
+            rationale:
+              'Hiding project labor in overhead falsifies project cost history, masks real fee loss, and damages firm-wide utilization tracking.',
           },
         ],
       },
@@ -336,6 +386,24 @@ export const AECO_ROLES: AecoRole[] = [
         ],
         standardReferences: ['AIA G702/G703', 'AIA G701', 'AIA G704'],
       },
+      {
+        id: 'ca-5',
+        title: '05. Renovations, Public Rules & Construction Claims Basics',
+        durationMinutes: 14,
+        summary:
+          'Handle occupied-campus renovations, public-sector compliance rules, lender draw checks, and early warning signs of construction claims.',
+        keyTakeaways: [
+          'Occupied renovations (especially hospitals, labs, and universities) require strict Infection Control Risk Assessment (ICRA) barriers, negative air pressure monitoring, formal 14-day Utility Shutdown Requests with a Method of Procedure (MOP), and phased swing-space handoffs.',
+          'Public projects add mandatory statutory rules: Davis-Bacon or state prevailing wage certified payrolls, MWBE/DBE/SBE participation tracking, open-bid "or equal" substitution laws, and Buy America (BABA) domestic sourcing documentation. Private financed jobs often add a third-party Construction Lender Draw Inspector.',
+          'Recognize common claim triggers before they escalate: Constructive Change (informal direction that alters scope without a Change Order), Constructive Acceleration (denying a valid excusable time extension while holding the original finish date), Concurrent Delay, and Extended General Conditions.',
+        ],
+        checklist: [
+          'Verify Phase I/II ESA findings and hazmat abatement clearance certificates before demolition begins in existing buildings',
+          'Require written Utility Shutdown Requests and approved MOPs at least 10 to 14 days ahead of any campus power, water, or med-gas tie-in',
+          'Log all formal delay notices, weather impacts, and unresolved PCOs chronologically to maintain a clean claims-defense record',
+        ],
+        standardReferences: ['ICRA / MOP', 'Davis-Bacon / BABA', 'AIA A201 Art. 15 (Claims)'],
+      },
     ],
     scenarios: [
       {
@@ -399,6 +467,38 @@ export const AECO_ROLES: AecoRole[] = [
             isCorrect: false,
             rationale:
               'Glazing profile thickness affects structural wind load, thermal U-value, and acoustic performance; deviations require formal Substitution Review.',
+          },
+        ],
+      },
+      {
+        id: 'scen-ca-3',
+        roleId: 'construction-administrator',
+        roleTitle: 'Construction Administrator',
+        phase: 'CA',
+        situation:
+          'On a live hospital wing renovation, the Contractor asks on Thursday afternoon to shut down the domestic cold-water riser on Friday morning to tie in a new surgical prep suite, without an approved Method of Procedure (MOP) or Hospital Infection Control sign-off.',
+        question: 'How should the Construction Administrator handle this request?',
+        options: [
+          {
+            id: 'a',
+            label: 'Approve the Friday shutdown verbally so the plumbing trade does not lose a day on the schedule.',
+            isCorrect: false,
+            rationale:
+              'Unplanned water shutdowns in an active hospital can endanger patients, disrupt sterile processing, and violate facility safety protocols.',
+          },
+          {
+            id: 'b',
+            label: 'Deny the short-notice shutdown in writing, point to the contract’s 14-day Utility Shutdown & MOP procedure, and coordinate with Facilities and Infection Control to schedule an approved off-hours window with ICRA containment verified.',
+            isCorrect: true,
+            rationale:
+              'Correct. Occupied hospital renovations require advance written shutdown notice, a reviewed MOP showing valves, backup contingencies, and water-flushing steps, plus Facility/ICRA approval before any tie-in.',
+          },
+          {
+            id: 'c',
+            label: 'Let the plumbing foreman coordinate directly with the hospital floor nurse on Friday morning.',
+            isCorrect: false,
+            rationale:
+              'Clinical nursing staff do not control campus utility isolation valves or facility risk sign-offs; all shutdowns must route formally through Hospital Facilities Engineering.',
           },
         ],
       },
@@ -795,29 +895,29 @@ export const AECO_ROLES: AecoRole[] = [
     category: 'design-technical',
     categoryLabel: 'Design & Technical',
     firmSide: 'Internal Firm Role',
-    headline: 'Architect of digital delivery, governing the BIM Execution Plan, Common Data Environment, model health, and ISO 19650 handover.',
+    headline: 'Leads digital delivery, managing the BIM Execution Plan, shared cloud model hub, model health, and COBie/FM handover.',
     overview:
-      'The BIM / VDC (Virtual Design & Construction) Manager sets up and maintains the digital project structure. Working in a vendor-neutral Common Data Environment (CDE) aligned with ISO 19650, they write the BIM Execution Plan (BEP), enforce Level of Development (LOD) standards, run federated clash detection across disciplines, and prepare clean model data for construction and Facility Management (COBie/FM).',
+      'The BIM / VDC (Virtual Design & Construction) Manager sets up and maintains the digital project structure. Working under U.S. standards (AIA E203/G202, BIMForum LOD, and NBIMS-US), they write the BIM Execution Plan (BEP), manage the shared project cloud repository, enforce Level of Development (LOD) milestones, run federated clash detection across disciplines, and prepare clean model data for construction and Facility Management (COBie/FM).',
     estimatedMinutes: 35,
     primaryPhases: ['PD', 'SD', 'DD', 'CD', 'CA', 'OP'],
     keyArtifacts: [
-      'BIM Execution Plan (BEP) & Model Element Table (LOD)',
-      'Common Data Environment (CDE) Folder & Naming Protocol',
+      'BIM Execution Plan (BEP) & AIA G202 Model Element Table',
+      'Shared Project Portal Folder & Naming Protocol (NCS)',
       'Federated Coordination & Clash Detection Reports',
       'Model Health Audits & COBie Asset Data Schema',
     ],
     owns: [
       'Authoring and maintaining the project BIM Execution Plan (BEP) and shared coordinate system',
-      'Administering CDE workflows (Work-in-Progress -> Shared -> Published -> Archived per ISO 19650)',
+      'Administering shared cloud model folders (Work-in-Progress, Coordination Exchange, Milestone Issue, and Record Archive)',
       'Running regular federated model clash detection and issue-tracking meetings across disciplines',
-      'Enforcing model health, content libraries, and Owner digital handover requirements (COBie / Digital Twin)',
+      'Enforcing model health, content libraries, and Owner digital handover requirements (COBie / CMMS)',
     ],
     doesNotOwn: [
       'Making architectural aesthetic or building code decisions (owned by Design Architect / PA)',
       'Assuming contractual responsibility for contractor fabrication detailing unless expressly contracted',
     ],
     phaseEngagement: [
-      { phase: 'PD', intensity: 3, focus: 'Align Owner EIR, write BEP, configure CDE, and lock shared coordinates.' },
+      { phase: 'PD', intensity: 3, focus: 'Align Owner BIM requirements, write BEP, configure cloud hub, and lock shared coordinates.' },
       { phase: 'SD', intensity: 2, focus: 'Set up model structure, worksets, and conceptual massing data workflows.' },
       { phase: 'DD', intensity: 3, focus: 'Run bi-weekly federated clash detection and LOD 300 verification.' },
       { phase: 'CD', intensity: 3, focus: 'Audit sheet extraction, schedules, model health, and permit/bid publishing.' },
@@ -833,34 +933,34 @@ export const AECO_ROLES: AecoRole[] = [
         summary:
           'Prevent downstream digital chaos by locking coordinates, authoring versions, and LOD responsibilities on day one.',
         keyTakeaways: [
-          'Translate the Owner’s Exchange Information Requirements (EIR) into a concise, project-specific BIM Execution Plan signed by all disciplines.',
+          'Translate the Owner’s BIM Standards and AIA E203/G202 Digital Data Exhibit into a concise, project-specific BIM Execution Plan signed by all disciplines.',
           'Establish a single verified Survey Point, Project Base Point, and True North rotation across Civil, Structural, Architectural, and MEP models before modeling begins.',
           'Define Model Element Author (MEA) ownership by phase (LOD 100 -> 200 -> 300 -> 350 -> 400 -> 500) so no element is modeled twice or orphaned.',
         ],
         checklist: [
           'Verify identical authoring software release and coordinate origin across all consultants',
-          'Publish a 1-page Model Element Ownership & LOD Matrix inside the BEP',
-          'Establish standard file naming conventions aligned with ISO 19650',
+          'Publish a 1-page Model Element Ownership & LOD Matrix (AIA G202) inside the BEP',
+          'Establish standard file naming conventions aligned with the U.S. National CAD Standard (NCS) and NBIMS-US',
         ],
-        standardReferences: ['ISO 19650', 'BIMForum LOD Spec', 'AIA E203 / G202'],
+        standardReferences: ['NBIMS-US', 'BIMForum LOD Spec', 'AIA E203 / G202'],
       },
       {
         id: 'bim-2',
-        title: '02. Common Data Environment (CDE) & Clash Detection',
+        title: '02. Shared Model Exchanges & Federated Clash Detection',
         durationMinutes: 12,
         summary:
-          'Manage information maturity cleanly and run structured, priority-ranked interdisciplinary clash resolution.',
+          'Manage model maturity cleanly inside a shared project hub and run structured, priority-ranked interdisciplinary clash resolution.',
         keyTakeaways: [
-          'Enforce the four ISO 19650 information states: Work-in-Progress (private discipline), Shared (coordination exchange), Published (contractual milestone), and Archived (audit trail).',
+          'Separate models into four clear folder zones inside the shared project portal: Work-in-Progress (private studio files), Coordination Exchange (weekly shared links), Published Milestone (Permit/Bid/IFC), and Closeout Archive.',
           'Prioritize clash matrices by discipline hierarchy: Gravity Piping & Main Ducts -> Structural Framing -> Pressure Piping & Conduit -> Partitions & Ceilings.',
           'Group clashes by spatial zone and system before sending reports to engineers. Raw 4,000-row clash dumps get ignored.',
         ],
         checklist: [
-          'Schedule weekly or bi-weekly automated model exchanges into the CDE Shared folder',
+          'Schedule weekly or bi-weekly model publishes into the shared coordination folder',
           'Track clash closure velocity per discipline prior to DD and CD milestone freezes',
           'Require digital reliance disclaimers (AIA E203/C106) whenever sharing design models with bidders/GCs',
         ],
-        standardReferences: ['ISO 19650 CDE', 'Federated Clash Matrix', 'AIA C106'],
+        standardReferences: ['AIA G201 / G202', 'Federated Clash Matrix', 'AIA C106'],
       },
       {
         id: 'bim-3',
@@ -878,7 +978,7 @@ export const AECO_ROLES: AecoRole[] = [
           'Validate room naming/numbering consistency across Architectural plans, MEP schedules, and wayfinding',
           'Audit final COBie spreadsheet / IFC export completeness prior to Substantial Completion',
         ],
-        standardReferences: ['COBie Standard', 'buildingSMART IFC', 'ISO 19650-3'],
+        standardReferences: ['NBIMS-US COBie', 'GSA BIM Guide', 'buildingSMART IFC'],
       },
     ],
     scenarios: [
@@ -888,7 +988,7 @@ export const AECO_ROLES: AecoRole[] = [
         roleTitle: 'BIM / VDC Manager',
         phase: 'DD',
         situation:
-          'Two weeks before 100% DD issuance, the MEP consultant links their model into the CDE and every duct appears 140 feet east and 12 feet below the architectural building shell.',
+          'Two weeks before 100% DD issuance, the MEP consultant links their model into the shared project hub and every duct appears 140 feet east and 12 feet below the architectural building shell.',
         question: 'What is the root cause and proper BIM Manager resolution?',
         options: [
           {
@@ -1136,6 +1236,24 @@ export const AECO_ROLES: AecoRole[] = [
         ],
         standardReferences: ['SK Revision Control', 'Shop Drawing Checklist'],
       },
+      {
+        id: 'jc-4',
+        title: '04. Drawing & Sheet Literacy for AECO Teams',
+        durationMinutes: 12,
+        summary:
+          'Learn how a large construction drawing set is organized so newcomers can find any dimension, detail, revision, or schedule in seconds.',
+        keyTakeaways: [
+          'Every sheet follows the National CAD Standard (NCS) discipline prefix: G (General/Code), C (Civil), L (Landscape), A (Architectural), I (Interiors), S (Structural), M (Mechanical), E (Electrical), P (Plumbing), and FP (Fire Protection).',
+          'Read the Title Block before reading the drawing: check the sheet number, issue purpose (Permit, Bid, IFC), revision delta table, north arrow, and graphic scale. Never scale dimensions off a half-size PDF with a ruler; rely on written dimensions and check for NTS (Not to Scale) diagrams.',
+          'Trace details from macro to micro: structural gridlines locate columns and partitions, Match Lines split oversized floor plates across multiple sheets, Section and Detail Callout Bubbles give the detail number on top and target sheet number on the bottom (for example 4 / A502), and Revision Clouds with numbered triangles (deltas) isolate every post-issue change.',
+        ],
+        checklist: [
+          'Verify every sheet Title Block shows the current issue date, revision delta, and matching entry on the G001 Sheet Index',
+          'Cross-check every section cut, enlarged plan callout, and detail bubble so zero broken sheet references ship out',
+          'Confirm keynotes, legends, match lines, and finish/door/window schedules match plan tags one-for-one',
+        ],
+        standardReferences: ['U.S. National CAD Standard (NCS)', 'AIA CAD Layer Guidelines', 'CSI UDS'],
+      },
     ],
     scenarios: [
       {
@@ -1167,6 +1285,38 @@ export const AECO_ROLES: AecoRole[] = [
             isCorrect: false,
             rationale:
               'Silently dropping a redline leaves the design intent unresolved and breaks studio QA/QC trust.',
+          },
+        ],
+      },
+      {
+        id: 'scen-jc-2',
+        roleId: 'job-captain',
+        roleTitle: 'Architectural Designer / Job Captain',
+        phase: 'CA',
+        situation:
+          'A junior team member opens a half-size printed PDF of Floor Plan A102, sees a section bubble reading "3 / A301" inside a revision cloud marked with Delta 2, and uses an architect’s scale ruler directly on the print to answer a contractor’s clearance question.',
+        question: 'What two drawing-literacy habits must be corrected immediately?',
+        options: [
+          {
+            id: 'a',
+            label: 'Never scale a printed or PDF drawing with a ruler (half-size prints distort scale; verify written dimensions or model data), and check the Title Block revision table for Delta 2 plus Detail 3 on Sheet A301 before answering.',
+            isCorrect: true,
+            rationale:
+              'Correct. Scaling off prints causes field layout errors, and checking the Revision Delta table plus the referenced section detail confirms whether the geometry already changed in Addendum or Bulletin 2.',
+          },
+          {
+            id: 'b',
+            label: 'Ask the contractor to look at sheet S301 instead because section bubbles always point to structural drawings.',
+            isCorrect: false,
+            rationale:
+              'A301 is an Architectural building section sheet (A prefix), not a Structural sheet (S prefix).',
+          },
+          {
+            id: 'c',
+            label: 'Ignore the revision cloud because deltas only track internal studio markups.',
+            isCorrect: false,
+            rationale:
+              'Revision clouds and numbered deltas formally identify post-issue changes in Addenda, Bulletins, ASIs, and Permit Revisions.',
           },
         ],
       },
@@ -1558,21 +1708,21 @@ export const AECO_ROLES: AecoRole[] = [
       },
       {
         id: 'cx-2',
-        title: '02. Soft Landings, Digital Handover & Lifecycle Operations',
+        title: '02. Turnover Readiness, Digital Handover & Lifecycle Operations',
         durationMinutes: 13,
         summary:
           'Deliver structured O&M data, verified asset registers, and recorded operator training at turnover.',
         keyTakeaways: [
           'Involve the Facility Manager during DD/CD to check valve access, filter replacement clearances, roof tie-offs, and standardized consumables.',
           'Ensure O&M manuals, warranties, Test & Balance (TAB) reports, and COBie asset spreadsheets are delivered and verified BEFORE final retainage release.',
-          'Conduct an 10-to-11 month post-occupancy walkthrough before the Contractor’s standard 1-year correction period expires.',
+          'Conduct a 10-to-11 month post-occupancy walkthrough before the Contractor’s standard 1-year correction period expires.',
         ],
         checklist: [
           'Verify recorded Owner/FM training sessions on BMS controls, life-safety, and specialty finishes',
           'Confirm asset tags in the field match the COBie / CMMS handover schedule',
           'Calendar the 10-month warranty walkthrough and opposite-season HVAC functional test',
         ],
-        standardReferences: ['COBie / ISO 19650-3', 'AIA A201 §12.2 (1-Year Correction)'],
+        standardReferences: ['NBIMS-US COBie', 'ASHRAE Guideline 1.4 (Systems Manual)', 'AIA A201 §12.2'],
       },
     ],
     scenarios: [
@@ -1605,6 +1755,497 @@ export const AECO_ROLES: AecoRole[] = [
             isCorrect: false,
             rationale:
               'Holding up Owner occupancy for six months is unnecessary when contracts explicitly provide for deferred seasonal commissioning.',
+          },
+        ],
+      },
+    ],
+  },
+
+  // 13. INTERIOR DESIGNER / FF&E PLANNER
+  {
+    id: 'interior-designer',
+    code: 'ID',
+    title: 'Interior Designer / FF&E Planner',
+    category: 'design-technical',
+    categoryLabel: 'Design & Technical',
+    firmSide: 'Internal Firm Role',
+    headline: 'Leads interior architecture, finish palettes, custom millwork, accessibility clearances, and furniture/equipment (FF&E) procurement.',
+    overview:
+      'On large commercial, healthcare, hospitality, and higher-education buildings, Interior Designers run a parallel technical workstream (I-series sheets) tightly tied to core-and-shell architecture, lighting, acoustics, and Owner procurement. They separate what the General Contractor builds under the construction contract from Owner-Furnished (OFOI / OFCI) furniture and equipment.',
+    estimatedMinutes: 30,
+    primaryPhases: ['SD', 'DD', 'CD', 'CA'],
+    keyArtifacts: [
+      'I-Series Interior Elevations & Enlarged Plans',
+      'Room Finish & Material Schedules',
+      'Custom Millwork & Casework Details',
+      'FF&E Specification Book & Procurement Matrix',
+      'OFCI / OFOI Responsibility Matrix',
+    ],
+    owns: [
+      'Interior material palettes, durability ratings, flame-spread compliance, and Room Finish Schedules',
+      'Interior elevations, reception/feature millwork detailing, and reflected ceiling alignment with lighting and diffusers',
+      'Furniture, Fixtures & Equipment (FF&E) layouts, power/data floor-box coordination, and Owner procurement packages',
+      'Finish sample review, stone/wood mockups, and interior punch walks during CA',
+    ],
+    doesNotOwn: [
+      'Primary base-building structural framing or exterior envelope waterproofing',
+      'MEP engineering load calculations (provides equipment heat loads and outlet counts to MEP)',
+      'Commercial purchasing contracts for Owner-procured furniture unless explicitly retained as procurement agent',
+    ],
+    phaseEngagement: [
+      { phase: 'PD', intensity: 1, focus: 'Workplace strategy, space standards & test fits' },
+      { phase: 'SD', intensity: 2, focus: 'Interior blocking, finish concepts & mood boards' },
+      { phase: 'DD', intensity: 3, focus: 'Finish schedules, RCP alignment, millwork & FF&E budget' },
+      { phase: 'CD', intensity: 3, focus: 'I-series sheets, Div 09/12 specs & OFCI matrix' },
+      { phase: 'BN', intensity: 1, focus: 'Finish alternates, millwork bidder questions & VE' },
+      { phase: 'CA', intensity: 2, focus: 'Finish/millwork submittals, mockups & FF&E install' },
+      { phase: 'OP', intensity: 1, focus: 'Move-in punch list & post-occupancy adjustments' },
+    ],
+    modules: [
+      {
+        id: 'id-1',
+        title: '01. Interior Architecture, Finish Schedules & Millwork Detailing',
+        durationMinutes: 10,
+        summary:
+          'Turn conceptual finish palettes into clear, buildable I-series drawings and Division 09/12 specifications.',
+        keyTakeaways: [
+          'Every material code (PT-1, CPT-2, WD-3, PLAM-1) must align across the Finish Legend, Room Finish Schedule, Interior Elevations, and CSI Division 09 specifications with zero orphan codes.',
+          'Coordinate architectural millwork (AWI Quality Standards: Economy, Custom, Premium) early with blocking inside stud walls, countertop stone slab weights, and under-counter ADA knee clearances.',
+          'Verify flame-spread and smoke-developed ratings (ASTM E84 Class A/B/C), slip resistance (DCOF for wet tile), and cleanability/chemical resistance in healthcare or lab environments.',
+        ],
+        checklist: [
+          'Cross-check every finish tag on interior plans against the Material Legend and Division 09 specs',
+          'Show concealed in-wall wood or steel backing/blocking locations for heavy wall-hung casework and monitors',
+          'Coordinate recessed floor transitions where carpet tile meets stone, terrazzo, or resilient flooring',
+        ],
+        standardReferences: ['AWI Architectural Woodwork Standards', 'CSI Division 09 & 12', 'ASTM E84'],
+      },
+      {
+        id: 'id-2',
+        title: '02. Reflected Ceiling Plans, Lighting, Acoustics & Accessibility',
+        durationMinutes: 10,
+        summary:
+          'Coordinate the ceiling plane, acoustic privacy, and accessible clearances where interior design meets MEP engineering.',
+        keyTakeaways: [
+          'The Reflected Ceiling Plan (RCP) is the primary clash zone for interiors: align light fixtures, linear air diffusers, fire sprinklers, exit signs, speakers, and ceiling-grid seams intentionally.',
+          'Acoustic privacy requires matching wall partition STC ratings, door perimeter seals/drop seals, and ceiling NRC/CAC ratings so sound does not flank over partial-height walls through open return plenums.',
+          'Verify ADA/ANSI A117.1 reach ranges, 60-inch turning circles, accessible reception counter heights (36 inches max), and protruding-object limits (4 inches max projection along circulation paths).',
+        ],
+        checklist: [
+          'Overlay MEP diffuser and sprinkler layouts onto architectural RCPs before 50% CD freeze',
+          'Check wall-to-deck acoustic isolation around conference rooms, exam rooms, and HR offices',
+          'Confirm all wall-mounted sconces, signage, and drinking fountains meet 4-inch protruding-object rules',
+        ],
+        standardReferences: ['ADA / ANSI A117.1', 'NRC / STC / CAC Acoustics', 'NCS I-Series Sheets'],
+      },
+      {
+        id: 'id-3',
+        title: '03. FF&E Procurement & OFCI / OFOI Coordination',
+        durationMinutes: 10,
+        summary:
+          'Prevent costly gap-scope fights between the General Contractor and the Owner’s furniture/equipment vendors.',
+        keyTakeaways: [
+          'Define every piece of furniture and equipment in a Responsibility Matrix using four clear codes: CFCI (Contractor Furnished, Contractor Installed), OFCI (Owner Furnished, Contractor Installed), OFOI (Owner Furnished, Owner Installed), and NIC (Not in Contract).',
+          'Long-lead furniture systems, custom lighting, and lab/medical equipment often require 16 to 28 weeks; procurement must start months before Substantial Completion while still coordinating power/data rough-ins.',
+          'Require early cut sheets for OFCI items (such as owner-bought appliances, AV displays, or sterilizers) during DD/CD so the GC includes proper plumbing rough-ins, dedicated circuits, and structural backing in the base bid.',
+        ],
+        checklist: [
+          'Publish a single OFCI/OFOI/CFCI Equipment & Furniture Responsibility Matrix in Division 01',
+          'Verify floor-box power and low-voltage locations against conference table legs and workstation spines',
+          'Coordinate freight elevator dimensions, loading dock clearances, and post-CO furniture delivery staging with the GC and Owner',
+        ],
+        standardReferences: ['OFCI / OFOI / CFCI Matrix', 'FF&E Procurement Schedule', 'CSI Division 11 & 12'],
+      },
+    ],
+    scenarios: [
+      {
+        id: 'scen-id-1',
+        roleId: 'interior-designer',
+        roleTitle: 'Interior Designer / FF&E Planner',
+        phase: 'CD',
+        situation:
+          'The Owner decides to buy 40 commercial coffee brewers and under-counter ice makers directly from a vendor (OFCI) to save markup, and asks to drop them from the architectural drawings.',
+        question: 'What must the Interior Designer and Project Architect do before issuing Construction Documents?',
+        options: [
+          {
+            id: 'a',
+            label: 'Remove the equipment completely from the drawings since the Owner is buying them directly.',
+            isCorrect: false,
+            rationale:
+              'Removing OFCI equipment leaves out water lines, floor drains, dedicated electrical circuits, and cabinet ventilation, triggering expensive wall-opening Change Orders during CA.',
+          },
+          {
+            id: 'b',
+            label: 'Keep the equipment shown dashed/tagged as OFCI on plans and elevations, obtain exact vendor cut sheets for MEP rough-ins, and log delivery and installation duties clearly in the Responsibility Matrix.',
+            isCorrect: true,
+            rationale:
+              'Correct. OFCI items are bought by the Owner but roughed-in and installed by the Contractor. Drawings and specs must still detail all utility connections, clearances, and delivery dates.',
+          },
+          {
+            id: 'c',
+            label: 'Let the Owner’s vendor coordinate rough-ins with the plumber during construction.',
+            isCorrect: false,
+            rationale:
+              'Unpriced rough-ins discovered during construction become Change Orders and delay casework fabrication.',
+          },
+        ],
+      },
+    ],
+  },
+
+  // 14. PROJECT DOCUMENT CONTROLLER / PIM COORDINATOR
+  {
+    id: 'document-controller',
+    code: 'DC',
+    title: 'Document Controller / PIM Coordinator',
+    category: 'leadership-pm',
+    categoryLabel: 'Leadership & PM',
+    firmSide: 'Internal Firm Role',
+    headline: 'Maintains Project Information Management (PIM), formal transmittals, drawing issue registers, email filing, and legal record retention.',
+    overview:
+      'Large projects generate tens of thousands of drawings, emails, submittals, sketches, and meeting records across dozens of companies. The Document Controller (or PIM Coordinator) manages the shared record system for the project team so every issued sheet is traceable, project emails are filed out of personal inboxes, action items close on time, and the firm holds a complete legal archive.',
+    estimatedMinutes: 30,
+    primaryPhases: ['PD', 'SD', 'DD', 'CD', 'BN', 'CA', 'OP'],
+    keyArtifacts: [
+      'Project Information Management (PIM) Plan',
+      'Formal Transmittal Log & Receipts',
+      'Drawing Issue Register & Revision Matrix',
+      'Project Email Archive & Action-Item Log',
+      'Closeout Archive & Legal Hold Record',
+    ],
+    owns: [
+      'Folder structure, U.S. National CAD Standard (NCS) file naming conventions, and shared project portal access permissions',
+      'Issuing and logging formal Transmittals for every milestone set, Addendum, Bulletin, ASI, and model transfer',
+      'Maintaining the Master Drawing Issue Register showing every sheet’s current revision, date, and distribution history',
+      'Project email filing hygiene, Action-Item Log follow-up, and statutory archive retention at closeout',
+    ],
+    doesNotOwn: [
+      'Technical engineering calculations or architectural detailing decisions',
+      'Contractual approval of Change Orders or Pay Applications (tracks and routes them cleanly)',
+      'Legal advice on claim merits (preserves the factual record for Principals and legal counsel)',
+    ],
+    phaseEngagement: [
+      { phase: 'PD', intensity: 2, focus: 'Set up PIM directory, naming rules & project email archive' },
+      { phase: 'SD', intensity: 2, focus: 'Log milestone transmittals & client sign-off records' },
+      { phase: 'DD', intensity: 2, focus: 'Track consultant model/drawing exchanges & review comments' },
+      { phase: 'CD', intensity: 3, focus: 'Control Permit, Bid & Addendum drawing issue registers' },
+      { phase: 'BN', intensity: 3, focus: 'Verify Conformed IFC baseline & formal distribution receipts' },
+      { phase: 'CA', intensity: 3, focus: 'Log RFIs, submittals, ASIs, email records & action items' },
+      { phase: 'OP', intensity: 3, focus: 'Compile final closeout archive & legal record retention' },
+    ],
+    modules: [
+      {
+        id: 'dc-1',
+        title: '01. Project Information Management (PIM) & Project Email Filing',
+        durationMinutes: 10,
+        summary:
+          'Keep critical project decisions accessible to the whole team instead of trapped inside individual email inboxes.',
+        keyTakeaways: [
+          'Project Information Management (PIM) covers every non-model project record: emails, transmittals, meeting minutes, field photos, RFIs, submittals, contracts, and PDF sets.',
+          'Email is still where thousands of informal AECO decisions happen. Filing project emails weekly (or automatically by project number) into a shared searchable project record prevents catastrophic knowledge loss when staff leave or a dispute arises five years later.',
+          'Enforce consistent file naming (ProjectCode-Originator-Discipline-Sheet-Revision) so nobody uploads "Final_FINAL_v3_revised.pdf" into a bid or permit folder.',
+        ],
+        checklist: [
+          'Establish standard project folder taxonomy and file-naming rules during Pre-Design kickoff',
+          'File all scope, cost, code, and Owner-direction emails into the shared project archive within 48 hours',
+          'Audit external user permissions monthly so departed subcontractors or bidders lose shared portal access promptly',
+        ],
+        standardReferences: ['AIA G201 (Digital Data Protocol)', 'Project Information Management (PIM)', 'U.S. National CAD Standard (NCS)'],
+      },
+      {
+        id: 'dc-2',
+        title: '02. Formal Transmittals & Master Drawing Issue Registers',
+        durationMinutes: 10,
+        summary:
+          'Create an indisputable audit trail of exactly which drawings and files were sent to whom, when, and for what purpose.',
+        keyTakeaways: [
+          'A Formal Transmittal is the official shipping receipt of AECO practice: it records sender, recipients, date, exact file list with revision numbers, and purpose (For Review, For Permit, For Construction, For Record).',
+          'The Master Drawing Issue Register is a matrix listing every sheet row against every issuance column (50% DD, Permit Set, Bid Set, Addendum 1, IFC, ASI-04), making it effortless to prove which sheet revision was current on any date.',
+          'Never slip revised sheets into a shared folder silently. Every revision must carry a numbered delta, revision cloud, updated sheet index, and formal transmittal.',
+        ],
+        checklist: [
+          'Issue a numbered Transmittal with every external drawing, spec, or BIM file exchange',
+          'Update the Master Drawing Issue Register before releasing any Addendum, Bulletin, or Conformed Set',
+          'Verify download or receipt confirmations on critical Permit, Bid, and IFC distributions',
+        ],
+        standardReferences: ['AIA G810 (Transmittal)', 'Drawing Issue Register', 'Revision Control'],
+      },
+      {
+        id: 'dc-3',
+        title: '03. Action-Item Tracking & Legal Record Retention',
+        durationMinutes: 10,
+        summary:
+          'Close open team commitments reliably and archive project records for statutes of repose and E&O defense.',
+        keyTakeaways: [
+          'An Action-Item Log turns loose meeting discussions into accountable tasks with one named owner, one due date, and explicit closure evidence.',
+          'Every state enforces a Statute of Repose (commonly 7 to 12 years after Substantial Completion) during which design and construction claims can be filed. Firms must retain complete, read-only project archives for at least that full window.',
+          'If a claim, lien, or formal dispute notice arrives, immediately issue a Legal Hold freezing any automatic email deletion or file purging across all staff accounts.',
+        ],
+        checklist: [
+          'Review open and overdue Action Items weekly with the PM and CA before OAC meetings',
+          'Assemble a read-only Project Closeout Archive (contracts, IFC set, all RFIs, submittals, COs, field reports, emails, CO) at project completion',
+          'Verify firm retention schedules match state Statute of Repose rules and E&O insurer requirements',
+        ],
+        standardReferences: ['Action-Item Log', 'Statute of Repose', 'E&O Record Retention'],
+      },
+    ],
+    scenarios: [
+      {
+        id: 'scen-dc-1',
+        roleId: 'document-controller',
+        roleTitle: 'Document Controller / PIM Coordinator',
+        phase: 'CA',
+        situation:
+          'Two years after Substantial Completion, a waterproofing leak triggers a claim. The Contractor asserts they never received ASI-07 revising the parapet flashing detail, and the Project Architect who sent it has since left the firm.',
+        question: 'Which PIM practice determines whether the firm can prove timely issuance of ASI-07?',
+        options: [
+          {
+            id: 'a',
+            label: 'Rely on asking the former employee if they remember emailing the sketch.',
+            isCorrect: false,
+            rationale:
+              'Personal recollection years later carries almost no evidentiary weight in a construction dispute.',
+          },
+          {
+            id: 'b',
+            label: 'Retrieve the archived numbered Transmittal for ASI-07, its delivery/download receipt, the Master Drawing Issue Register entry, and the filed project email thread from the read-only Closeout Archive.',
+            isCorrect: true,
+            rationale:
+              'Correct. A complete PIM archive with formal transmittals, issue registers, and shared project email filing protects the firm long after individual staff move on.',
+          },
+          {
+            id: 'c',
+            label: 'Delete old draft folders so only the original Bid Set remains on the server.',
+            isCorrect: false,
+            rationale:
+              'Purging project records during a potential dispute violates Legal Hold obligations and destroys the firm’s own defense.',
+          },
+        ],
+      },
+    ],
+  },
+
+  // 15. COST ESTIMATOR / PRECONSTRUCTION ESTIMATOR
+  {
+    id: 'cost-estimator',
+    code: 'EST',
+    title: 'Cost Estimator / Preconstruction Estimator',
+    category: 'external-partners',
+    categoryLabel: 'External AECO Partners',
+    firmSide: 'External AECO Partner',
+    headline: 'Quantifies building scope into structured cost models, escalation allowances, bid leveling sheets, and fair-value PCO audits.',
+    overview:
+      'Whether working as an independent U.S. cost consultant retained by the Owner, an in-house preconstruction estimator inside a CMAR firm, or a sub-consultant to the Architect, the Cost Estimator translates evolving drawings into real market pricing. Accurate estimating keeps design teams from drawing buildings the Owner cannot afford to build.',
+    estimatedMinutes: 24,
+    primaryPhases: ['PD', 'SD', 'DD', 'CD', 'BN', 'CA'],
+    keyArtifacts: [
+      'UniFormat II Conceptual Cost Model (ROM / SD)',
+      'CSI MasterFormat Trade Estimate (DD / CD)',
+      'Escalation & Design Contingency Forecast',
+      'Trade Bid Leveling Sheet',
+      'Independent PCO Fair-Value Audit',
+    ],
+    owns: [
+      'Quantity takeoffs (concrete cubic yards, steel tonnage, curtain wall SF, MEP fixture counts) from drawings and BIM',
+      'Aligning cost breakdowns from early UniFormat building systems to detailed CSI MasterFormat trade divisions',
+      'Modeling market escalation to the midpoint of construction, design contingency, and general conditions/general requirements',
+      'Reconciling competing estimates (Architect estimator vs. CMAR) line by line and auditing contractor Change Order pricing',
+    ],
+    doesNotOwn: [
+      'Architectural design aesthetics or code compliance decisions',
+      'Guaranteed fixed-price construction bids (estimates forecast market cost; contractors bind actual bid prices)',
+      'Approving Owner budget transfers without Owner authorization',
+    ],
+    phaseEngagement: [
+      { phase: 'PD', intensity: 2, focus: 'Benchmarking $/SF & Rough Order of Magnitude (ROM) budgets' },
+      { phase: 'SD', intensity: 3, focus: 'UniFormat systems estimate & design contingency sizing' },
+      { phase: 'DD', intensity: 3, focus: 'MasterFormat estimate, CMAR reconciliation & VE pricing' },
+      { phase: 'CD', intensity: 2, focus: 'Pre-bid check estimate & bid alternate valuation' },
+      { phase: 'BN', intensity: 3, focus: 'Bid leveling, scope-gap detection & GMP audit' },
+      { phase: 'CA', intensity: 2, focus: 'Independent PCO / Change Order fair-value checks' },
+      { phase: 'OP', intensity: 0, focus: 'Final cost benchmarking for future projects' },
+    ],
+    modules: [
+      {
+        id: 'est-1',
+        title: '01. UniFormat to MasterFormat Estimating, Contingency & Escalation',
+        durationMinutes: 12,
+        summary:
+          'Understand how project cost estimates mature from early program benchmarks to bid-ready trade breakdowns.',
+        keyTakeaways: [
+          'In Pre-Design and SD, estimators use ASTM UniFormat II (building systems such as Substructure, Shell, Interiors, Services) because exact trade details do not exist yet. By DD and CD, estimates transition to CSI MasterFormat (50 trade divisions) so numbers match subcontractor bids.',
+          'Three distinct contingencies must never be confused: Design Contingency (shrinks from ~15% in SD to 0% at 100% CD as details lock in), Construction/Owner Contingency (held for unforeseen field issues and Owner changes), and CMAR Bidding Contingency (for buyout variance).',
+          'Always carry Market Escalation calculated from the estimate date to the Midpoint of Construction, especially on multi-year projects subject to material and labor inflation.',
+        ],
+        checklist: [
+          'Confirm every milestone estimate clearly states its Cost Basis Date and Midpoint of Construction escalation rate',
+          'Reconcile Architect/Owner estimate vs. CMAR estimate side-by-side by system before proposing Value Engineering',
+          'Separate Hard Construction Cost from Soft Costs (design fees, permits, FF&E, land, financing) in every Owner budget summary',
+        ],
+        standardReferences: ['ASTM UniFormat II', 'CSI MasterFormat', 'AACE Cost Estimate Classes'],
+      },
+      {
+        id: 'est-2',
+        title: '02. Bid Leveling, Value Engineering & Change Order Auditing',
+        durationMinutes: 12,
+        summary:
+          'Compare competing contractor bids on an apples-to-apples basis and audit field PCOs for fair market pricing.',
+        keyTakeaways: [
+          'The lowest raw subcontractor bid is often missing key scope (such as hoisting, BIM modeling, temporary heat, or specialty waterproofing). Bid Leveling adds "plug numbers" for missing exclusions so every bidder is compared on identical scope.',
+          'Effective Value Engineering evaluates life-cycle value (first cost plus energy, maintenance, and replacement cost) rather than blindly cutting durability.',
+          'When auditing a CA Proposed Change Order (PCO), check unit labor hours, material waste factors, crew rates against prevailing-wage/union schedules, credit deductions for deleted scope, and strict adherence to contract overhead/profit markup caps.',
+        ],
+        checklist: [
+          'Build a line-by-line Bid Leveling matrix calling out every bidder’s exclusions, alternates, and allowances',
+          'Verify additive Change Orders include full deductive credits for any replaced base-contract work',
+          'Audit subcontractor labor burden, equipment rental rates, and tiered OH&P markups against contract caps',
+        ],
+        standardReferences: ['Bid Leveling Matrix', 'Life-Cycle Cost Analysis (LCCA)', 'AIA A201 Art. 7 Pricing'],
+      },
+    ],
+    scenarios: [
+      {
+        id: 'scen-est-1',
+        roleId: 'cost-estimator',
+        roleTitle: 'Cost Estimator / Preconstruction Estimator',
+        phase: 'BN',
+        situation:
+          'Three glazing subcontractors bid the curtain wall package: Bidder A is $4.1M, Bidder B is $4.6M, and Bidder C is $4.7M. Reviewing the fine print, Bidder A excluded perimeter thermal-break anchors, field water testing, and delegated PE engineering stamps.',
+        question: 'What is the proper estimating and procurement action?',
+        options: [
+          {
+            id: 'a',
+            label: 'Award immediately to Bidder A to capture $500,000 in apparent savings.',
+            isCorrect: false,
+            rationale:
+              'Awarding an incomplete bid creates immediate buyout gaps and Change Orders once construction begins.',
+          },
+          {
+            id: 'b',
+            label: 'Prepare a Bid Leveling sheet adding estimated plug costs for Bidder A’s excluded items, conduct formal scope-review interviews with the top two bidders, and confirm apples-to-apples pricing before recommending award.',
+            isCorrect: true,
+            rationale:
+              'Correct. Bid leveling exposes hidden exclusions and lets the CMAR and Owner compare true complete-scope cost before signing a subcontract.',
+          },
+          {
+            id: 'c',
+            label: 'Ask the Architect to delete field water testing and PE stamps so Bidder A fits the budget.',
+            isCorrect: false,
+            rationale:
+              'Deleting code-required engineering stamps and envelope water testing introduces severe waterproofing and life-safety risk.',
+          },
+        ],
+      },
+    ],
+  },
+
+  // 16. CIVIL, LANDSCAPE & SPECIALTY CONSULTANTS
+  {
+    id: 'civil-landscape-specialty',
+    code: 'SPEC-C',
+    title: 'Civil, Landscape & Specialty Consultants',
+    category: 'external-partners',
+    categoryLabel: 'External AECO Partners',
+    firmSide: 'External AECO Partner',
+    headline: 'Site engineering (C/L sheets) and niche experts covering envelope, acoustics, lighting, code/fire, elevators, and lab/medical equipment.',
+    overview:
+      'Beyond Structural and MEP engineers, large buildings depend on Civil and Landscape teams to connect the building cleanly to municipal infrastructure and site grading, plus a roster of specialty consultants who solve high-risk technical domains: Building Envelope, Acoustics, Architectural Lighting, Fire Protection/Code, Vertical Transportation, and Medical or Laboratory Equipment Planning.',
+    estimatedMinutes: 26,
+    primaryPhases: ['PD', 'SD', 'DD', 'CD', 'CA'],
+    keyArtifacts: [
+      'C-Series Grading, Stormwater & Utility Plans',
+      'L-Series Planting, Irrigation & Hardscape Plans',
+      'Building Envelope & Waterproofing Peer Reviews',
+      'Acoustical, Lighting & Elevator Traffic Studies',
+      'Code / Fire Engineering & Equipment Cut-Sheet Books',
+    ],
+    owns: [
+      'Site grading, accessible exterior routes, stormwater detention (SWPPP), and municipal water/sewer/power tie-ins (Civil)',
+      'Planting, irrigation, soil volumes over parking decks, and urban canopy/heat-island compliance (Landscape)',
+      'Specialized engineering analysis: exterior wall hygrothermal/waterproofing details, room acoustics, lighting photometry, smoke-control modeling, elevator traffic analysis, and clinical/lab equipment planning',
+      'Targeted design-phase peer reviews, specification sections, and specialized CA submittal/mockup reviews',
+    ],
+    doesNotOwn: [
+      'Overall project prime contract management (typically sub-consultants to the Architect or hired directly by the Owner)',
+      'General base-building architectural layout or general construction administration',
+    ],
+    phaseEngagement: [
+      { phase: 'PD', intensity: 2, focus: 'ALTA survey review, utility capacity & specialty criteria' },
+      { phase: 'SD', intensity: 2, focus: 'Site layout, stormwater strategy, elevator count & code strategy' },
+      { phase: 'DD', intensity: 3, focus: 'Grading, soil depth, envelope review, acoustics & lighting' },
+      { phase: 'CD', intensity: 3, focus: 'C/L permit sets, specialty CSI specs & equipment schedules' },
+      { phase: 'BN', intensity: 1, focus: 'Technical addenda & specialty bidder clarifications' },
+      { phase: 'CA', intensity: 2, focus: 'Envelope mockup testing, lighting aiming & specialty reviews' },
+      { phase: 'OP', intensity: 1, focus: 'Lighting scene commissioning & landscape warranty check' },
+    ],
+    modules: [
+      {
+        id: 'specc-1',
+        title: '01. Civil Site Engineering & Landscape Architecture Interfaces',
+        durationMinutes: 12,
+        summary:
+          'Prevent costly site surprises where the building footprint meets grading, underground utilities, and rooftop plazas.',
+        keyTakeaways: [
+          'Civil Engineers (C-series sheets) own everything 5 feet outside the building foundation wall: earthwork grading, accessible ramp slopes, sanitary/storm/domestic/fire utility tie-ins, Stormwater Pollution Prevention Plans (SWPPP), and municipal right-of-way permits.',
+          'Landscape Architects (L-series sheets) design exterior paving, planting, irrigation, site furniture, and green roofs. On podium decks or over subterranean garages, Landscape and Structural must coordinate exact soil depths, saturated dead loads, and waterproofing drainage mats early in DD.',
+          'The 5-foot line is a classic AECO gap zone: confirm exactly where Plumbing stops and Civil begins (invert elevations, pipe materials, backflow preventers, and grease interceptors) so neither discipline omits the connection.',
+        ],
+        checklist: [
+          'Verify finished floor elevation (FFE) matches between Architectural, Structural, Civil, and Landscape drawings',
+          'Coordinate utility invert elevations, fire hydrant spacing, and fire-truck turning radii during SD/DD',
+          'Check structural slab depression depths for exterior pavers, planters, and green-roof assemblies',
+        ],
+        standardReferences: ['C-Series & L-Series NCS', 'SWPPP / NPDES Stormwater', '5-Foot Utility Demarcation'],
+      },
+      {
+        id: 'specc-2',
+        title: '02. Specialty Consultants: Envelope, Acoustics, Lighting, Code, Elevators & Equipment',
+        durationMinutes: 14,
+        summary:
+          'Know when large projects bring in niche specialists and how their input plugs into drawings and specs.',
+        keyTakeaways: [
+          'Building Envelope Consultants review wall sections, roof transitions, and thermal/vapor continuity to stop leaks and condensation, then witness ASTM/AAMA air-and-water mockup testing during CA.',
+          'Code / Fire Protection Engineers model performance-based egress, atrium smoke control, and fire-resistance equivalency, while Vertical Transportation Consultants size elevator speed, pit depths, overhead hoistway clearances, and wait-time traffic simulations.',
+          'Acoustical Consultants specify partition STC ratings, vibration isolation, and HVAC noise criteria (NC); Lighting Designers deliver photometric layouts and control scenes; Medical, Lab, Foodservice, and Security Planners supply specialized equipment cut sheets and utility rough-in schedules.',
+        ],
+        checklist: [
+          'Lock elevator pit depth, machine-room/MRL overhead clearance, and hoistway shaft dimensions with Structural before 50% DD',
+          'Incorporate Building Envelope peer-review redlines into CD wall sections before bidding, not via CA Change Orders',
+          'Collect complete equipment utility schedules (voltage, plumbing, exhaust, floor loads) from Lab, Medical, or Kitchen planners prior to CD freeze',
+        ],
+        standardReferences: ['BECx / Envelope Peer Review', 'NFPA 92 Smoke Control', 'ASME A17.1 Elevators'],
+      },
+    ],
+    scenarios: [
+      {
+        id: 'scen-specc-1',
+        roleId: 'civil-landscape-specialty',
+        roleTitle: 'Civil, Landscape & Specialty Consultants',
+        phase: 'DD',
+        situation:
+          'On an urban mixed-use project with a landscaped courtyard over a two-level underground garage, the Landscape Architect increases planter soil depth to 36 inches for mature shade trees, while Civil adjusts site stormwater drains along the building edge.',
+        question: 'Which cross-discipline coordination checks must happen before locking Design Development?',
+        options: [
+          {
+            id: 'a',
+            label: 'Wait until Construction Administration and let the landscape subcontractor adjust soil depth in the field.',
+            isCorrect: false,
+            rationale:
+              'Saturated tree soil weighs roughly 110 to 120 lbs per cubic foot; changing depth later can overload the concrete garage slab or break waterproofing flashings.',
+          },
+          {
+            id: 'b',
+            label: 'Coordinate saturated soil dead loads and slab depressions with Structural, check waterproofing membrane/drainage height with the Building Envelope Consultant and PA, and verify podium drain invert tie-ins with Plumbing and Civil.',
+            isCorrect: true,
+            rationale:
+              'Correct. On-structure landscapes sit directly on structural slabs and waterproofing systems, requiring tight DD coordination across Landscape, Structural, Envelope, Plumbing, and Civil.',
+          },
+          {
+            id: 'c',
+            label: 'Keep the structural slab flat and simply mound soil above the adjacent lobby door thresholds.',
+            isCorrect: false,
+            rationale:
+              'Raising exterior soil above interior floor thresholds compromises waterproofing flashing heights and causes water intrusion into the lobby.',
           },
         ],
       },

@@ -1147,28 +1147,27 @@ export const AECO_GLOSSARY: GlossaryTerm[] = [
     relatedWorkflowId: 'bim-clash-coordination',
   },
   {
-    id: 'cde',
-    term: 'Common Data Environment',
-    acronym: 'CDE',
+    id: 'project-portal',
+    term: 'Shared Project Portal & Collaboration Hub',
     category: 'bim-vdc',
     phases: ['PD', 'SD', 'DD', 'CD', 'BN', 'CA', 'OP'],
     plainDefinition:
-      'Single shared digital hub for all project models, drawings, RFIs, submittals, and records governed by strict ISO 19650 access and revision states.',
+      'Central cloud repository where Owners, design teams, and contractors exchange BIM models, drawings, RFIs, submittals, and closeout records under controlled permissions and revision tracking.',
     inPractice:
-      'Replaces scattered email attachments with four controlled information states: Work-in-Progress, Shared, Published, and Archived.',
-    relatedRoles: ['BIM', 'PM', 'CA', 'GC', 'OWN'],
+      'Replaces scattered email attachments with four structured folder zones: Work-in-Progress, Coordination Exchange, Published Milestones, and Read-Only Closeout Archive.',
+    relatedRoles: ['BIM', 'DC', 'PM', 'CA', 'GC', 'OWN'],
     relatedWorkflowId: 'bim-clash-coordination',
   },
   {
-    id: 'iso-19650',
-    term: 'ISO 19650 (Information Management Standard)',
-    acronym: 'ISO 19650',
+    id: 'nbims-us',
+    term: 'National BIM Standard-United States',
+    acronym: 'NBIMS-US',
     category: 'bim-vdc',
     phases: ['PD', 'SD', 'DD', 'CD', 'CA', 'OP'],
     plainDefinition:
-      'International standard defining how Owners, designers, contractors, and operators specify, exchange, verify, and archive project information using BIM.',
+      'U.S. consensus standard published by the National Institute of Building Sciences (NIBS) defining BIM execution practices, openBIM data exchange, and COBie handover standards across the building lifecycle.',
     inPractice:
-      'Defines key terms including OIR, AIR, EIR, BEP, CDE states, and Asset Information Model (AIM) for vendor-neutral digital delivery.',
+      'Used alongside AIA E203/G202, BIMForum LOD Specifications, and GSA BIM Guides on U.S. federal, healthcare, higher-education, and commercial projects.',
     relatedRoles: ['BIM', 'PM', 'OWN', 'CxA/FM'],
     relatedWorkflowId: 'bim-handover',
   },
@@ -1186,15 +1185,15 @@ export const AECO_GLOSSARY: GlossaryTerm[] = [
     relatedWorkflowId: 'bim-clash-coordination',
   },
   {
-    id: 'eir',
-    term: 'Exchange Information Requirements',
-    acronym: 'EIR',
+    id: 'aia-g201-g202',
+    term: 'AIA G201 & G202 Digital Data & BIM Protocols',
+    acronym: 'G201 / G202',
     category: 'bim-vdc',
-    phases: ['PD', 'OP'],
+    phases: ['PD', 'SD', 'DD', 'CD', 'OP'],
     plainDefinition:
-      'Owner-issued specification defining exactly what digital files, data schemas, and COBie/CMMS fields must be delivered at each phase and at handover.',
+      'Standard U.S. AIA protocol forms paired with Exhibit E203 that establish authorized digital file formats, Model Element Authors (MEA), Level of Development (LOD) by phase, and COBie/FM handover fields.',
     inPractice:
-      'Translates operational maintenance needs into clear contractual deliverables before design teams begin modeling.',
+      'Translates Owner operational needs into clear contractual BIM deliverables before design teams start modeling.',
     relatedRoles: ['OWN', 'BIM', 'CxA/FM', 'PM'],
     relatedWorkflowId: 'bim-handover',
   },
@@ -1242,7 +1241,7 @@ export const AECO_GLOSSARY: GlossaryTerm[] = [
     category: 'bim-vdc',
     phases: ['DD', 'CD', 'CA', 'OP'],
     plainDefinition:
-      'Open, vendor-neutral file format (ISO 16739) maintained by buildingSMART allowing BIM geometry and asset properties to move between different authoring and FM platforms.',
+      'Open file format (ISO 16739) maintained by buildingSMART allowing BIM geometry and asset properties to move between different authoring and FM platforms.',
     inPractice:
       'Protects long-term public and institutional Owners from getting locked into a single proprietary authoring file format over a 50-year building life.',
     relatedRoles: ['BIM', 'OWN', 'CxA/FM'],
@@ -1447,7 +1446,7 @@ export const AECO_GLOSSARY: GlossaryTerm[] = [
       'Procurement matrix labels distinguishing items bought by the Owner and installed by the Contractor (OFCI, such as medical imaging gear or commercial kitchen hoods) from items bought and installed solely by the Owner (OFOI, such as computers or loose furniture).',
     inPractice:
       'Publish a clear Responsibility Matrix in Division 01 showing who provides rough-in power, backing, receiving, hoisting, and final connections so nothing falls between contracts.',
-    relatedRoles: ['OWN', 'PM', 'PA', 'GC'],
+    relatedRoles: ['OWN', 'PM', 'PA', 'ID', 'GC'],
   },
   {
     id: 'ffe',
@@ -1459,7 +1458,7 @@ export const AECO_GLOSSARY: GlossaryTerm[] = [
       'Movable furniture, workstations, AV gear, window treatments, and loose equipment procured outside the base building construction contract.',
     inPractice:
       'Coordinate power/data floor boxes, wall blocking, and delivery elevator access between the FF&E team and the GC long before TCO.',
-    relatedRoles: ['DA', 'OWN', 'PM', 'GC'],
+    relatedRoles: ['ID', 'DA', 'OWN', 'PM', 'GC'],
   },
   {
     id: 'tm-tickets',
@@ -1722,6 +1721,527 @@ export const AECO_GLOSSARY: GlossaryTerm[] = [
       'Issued prior to Notice to Proceed; gives the GC legal footing to submit bonds, COIs, and early long-lead pricing confirmations.',
     relatedRoles: ['OWN', 'GC', 'PM'],
     relatedWorkflowId: 'bidding-buyout',
+  },
+
+  // 10. DRAWING & SHEET LITERACY
+  {
+    id: 'title-block',
+    term: 'Title Block',
+    category: 'design-docs',
+    phases: ['SD', 'DD', 'CD', 'BN', 'CA'],
+    plainDefinition:
+      'Standardized border block on the right or bottom edge of every drawing sheet showing project name, sheet number, sheet title, design firm stamp, issue date, scale, and revision delta history.',
+    inPractice:
+      'Always read the Title Block first to confirm you are looking at the current Issued for Construction (IFC) or latest Addendum sheet rather than an outdated permit set.',
+    relatedRoles: ['JC', 'PA', 'DC', 'CA'],
+    relatedWorkflowId: 'drawing-sheet-literacy',
+  },
+  {
+    id: 'discipline-sheet-prefixes',
+    term: 'Discipline Sheet Prefixes (NCS)',
+    acronym: 'G / C / L / A / I / S / M / E / P / FP',
+    category: 'design-docs',
+    phases: ['SD', 'DD', 'CD', 'BN', 'CA'],
+    plainDefinition:
+      'Standard letter codes from the U.S. National CAD Standard that organize construction drawings by trade: G (General/Code), C (Civil), L (Landscape), A (Architectural), I (Interiors), S (Structural), M (Mechanical), E (Electrical), P (Plumbing), and FP (Fire Protection).',
+    inPractice:
+      'Pair the prefix with the first digit to find any view fast: 0xx = General/Code, 1xx = Plans, 2xx = Elevations, 3xx = Sections, 4xx = Enlarged Plans, 5xx = Details, 6xx = Schedules.',
+    relatedRoles: ['JC', 'PA', 'BIM', 'ID', 'SPEC-C'],
+    relatedWorkflowId: 'drawing-sheet-literacy',
+  },
+  {
+    id: 'structural-gridlines',
+    term: 'Structural Gridlines (Column Grid)',
+    category: 'design-docs',
+    phases: ['SD', 'DD', 'CD', 'CA'],
+    plainDefinition:
+      'Numbered and lettered reference axes (such as Grids 1 through 12 horizontally and A through H vertically) locating primary building columns and shear walls across every discipline sheet.',
+    inPractice:
+      'When writing RFIs or Field Observation Reports, cite exact grid intersections (for example, "Grid C-4, Level 3") so every engineer and trade foreman finds the spot in seconds.',
+    relatedRoles: ['JC', 'PA', 'ENG', 'CA', 'GC'],
+    relatedWorkflowId: 'drawing-sheet-literacy',
+  },
+  {
+    id: 'detail-callout-bubble',
+    term: 'Section & Detail Callout Bubble',
+    category: 'design-docs',
+    phases: ['DD', 'CD', 'CA'],
+    plainDefinition:
+      'Circular graphic symbol pointing to a building cut or enlarged assembly, displaying the detail number in the top half and the target sheet number in the bottom half (e.g., 4 / A502).',
+    inPractice:
+      'Broken callout references are one of the fastest ways to trigger field RFIs; always audit detail bubbles during 90% CD QA/QC.',
+    relatedRoles: ['JC', 'PA', 'CA', 'GC'],
+    relatedWorkflowId: 'drawing-sheet-literacy',
+  },
+  {
+    id: 'revision-cloud-delta',
+    term: 'Revision Cloud & Delta',
+    category: 'design-docs',
+    phases: ['CD', 'BN', 'CA'],
+    plainDefinition:
+      'Scalloped line drawn around a modified area of a sheet paired with a numbered triangle (Delta) matching a dated description in the Title Block revision table.',
+    inPractice:
+      'Every post-issue change in an Addendum, Permit Revision, ASI, or Bulletin must be clouded with its delta number so estimators and field trades see exactly what changed.',
+    relatedRoles: ['JC', 'PA', 'DC', 'CA'],
+    relatedWorkflowId: 'drawing-sheet-literacy',
+  },
+  {
+    id: 'match-line',
+    term: 'Match Line',
+    category: 'design-docs',
+    phases: ['DD', 'CD', 'CA'],
+    plainDefinition:
+      'Heavy dashed line dividing an oversized floor plate or site plan across multiple drawing sheets (such as Sector A on A101A and Sector B on A101B) so drawings remain legible at architectural scale.',
+    inPractice:
+      'Match lines should sit along clean structural gridlines or expansion joints and include an explicit note pointing to the adjacent sheet.',
+    relatedRoles: ['JC', 'PA', 'BIM'],
+    relatedWorkflowId: 'drawing-sheet-literacy',
+  },
+  {
+    id: 'graphic-scale-nts',
+    term: 'Graphic Scale & Not to Scale (NTS)',
+    acronym: 'NTS',
+    category: 'design-docs',
+    phases: ['SD', 'DD', 'CD', 'CA'],
+    plainDefinition:
+      'A graphic bar that scales proportionally even when a PDF is printed at half size, contrasted with NTS (Not to Scale) used on riser diagrams, schematics, and control diagrams where proportions are conceptual.',
+    inPractice:
+      'Never measure a printed or PDF drawing with a physical scale ruler to lay out construction work; rely strictly on written dimension strings or confirmed model coordinates.',
+    relatedRoles: ['JC', 'PA', 'CA', 'GC'],
+    relatedWorkflowId: 'drawing-sheet-literacy',
+  },
+  {
+    id: 'keynote-legend',
+    term: 'Keynotes & Drawing Legend',
+    category: 'design-docs',
+    phases: ['DD', 'CD', 'CA'],
+    plainDefinition:
+      'Short numeric or CSI-coded tags placed on drawings that point to a standardized note block on the sheet margin, paired with a Legend defining symbols, hatches, and line types.',
+    inPractice:
+      'Tying keynotes to CSI MasterFormat numbers (for example, 07 62 00.A1 for aluminum coping) keeps drawing notes synchronized directly with the Project Manual specifications.',
+    relatedRoles: ['JC', 'PA', 'SPEC'],
+    relatedWorkflowId: 'drawing-sheet-literacy',
+  },
+
+  // 11. PIM & DOCUMENT CONTROL
+  {
+    id: 'pim',
+    term: 'Project Information Management',
+    acronym: 'PIM',
+    category: 'bim-vdc',
+    phases: ['PD', 'SD', 'DD', 'CD', 'BN', 'CA', 'OP'],
+    plainDefinition:
+      'Structured discipline for organizing, routing, filing, and archiving all non-model project records including emails, transmittals, drawing issues, RFIs, submittals, field reports, and action items.',
+    inPractice:
+      'BIM manages the 3D geometry while PIM manages the contractual and communication trail that explains why decisions were made and proves when documents were delivered.',
+    relatedRoles: ['DC', 'PM', 'CA', 'BIM'],
+    relatedWorkflowId: 'pim-document-control',
+  },
+  {
+    id: 'formal-transmittal',
+    term: 'Formal Transmittal (AIA G810)',
+    category: 'ca-changes',
+    phases: ['SD', 'DD', 'CD', 'BN', 'CA', 'OP'],
+    plainDefinition:
+      'Numbered cover record accompanying any official external release of drawings, specifications, models, or samples, documenting sender, recipients, exact file revisions, date, and issue purpose.',
+    inPractice:
+      'Think of a transmittal as the verifiable shipping receipt of AECO practice; never release Permit, Bid, Addendum, or IFC sets via informal chat or unlogged email attachments.',
+    relatedRoles: ['DC', 'PM', 'CA'],
+    relatedWorkflowId: 'pim-document-control',
+  },
+  {
+    id: 'project-email-filing',
+    term: 'Project Email Filing & Correspondence Record',
+    category: 'ca-changes',
+    phases: ['PD', 'SD', 'DD', 'CD', 'BN', 'CA', 'OP'],
+    plainDefinition:
+      'Practice of filing project-related emails out of private employee inboxes into a shared, searchable project archive indexed by project number and topic.',
+    inPractice:
+      'Prevents loss of institutional memory when staff switch projects or leave the firm and makes Owner scope approvals easy to locate during audits or claims.',
+    relatedRoles: ['DC', 'PM', 'CA', 'PIC'],
+    relatedWorkflowId: 'pim-document-control',
+  },
+  {
+    id: 'action-item-log',
+    term: 'Action-Item Log',
+    category: 'ca-changes',
+    phases: ['PD', 'SD', 'DD', 'CD', 'BN', 'CA'],
+    plainDefinition:
+      'Central tracker capturing open commitments from design meetings and OAC calls, assigning each task one responsible owner, a firm due date, and a documented closure note.',
+    inPractice:
+      'Prevents critical decisions (such as utility approvals or Owner finish sign-offs) from drifting across three weeks of meeting minutes without anyone executing them.',
+    relatedRoles: ['DC', 'PM', 'CA', 'OWN'],
+    relatedWorkflowId: 'pim-document-control',
+  },
+  {
+    id: 'drawing-issue-register',
+    term: 'Master Drawing Issue Register',
+    category: 'design-docs',
+    phases: ['SD', 'DD', 'CD', 'BN', 'CA'],
+    plainDefinition:
+      'Matrix tracking every drawing sheet row against every formal issuance column (DD, Permit, Bid, Addenda, IFC, ASIs) with exact dates and revision deltas.',
+    inPractice:
+      'Allows any PM, CA, or Estimator to prove in seconds which revision of Sheet A402 was current on bid day versus during construction.',
+    relatedRoles: ['DC', 'JC', 'PA', 'CA'],
+    relatedWorkflowId: 'pim-document-control',
+  },
+  {
+    id: 'record-retention-legal-hold',
+    term: 'Record Retention, Statute of Repose & Legal Hold',
+    category: 'contracts-delivery',
+    phases: ['OP'],
+    plainDefinition:
+      'Firm policy governing how long read-only project archives must be preserved to cover state Statutes of Repose (commonly 7 to 12 years after Substantial Completion), plus an immediate freeze (Legal Hold) on deletion whenever a dispute or claim notice arrives.',
+    inPractice:
+      'Deleting project emails or old cloud folders before the Statute of Repose expires can cripple a firm’s E&O defense years after occupancy.',
+    relatedRoles: ['DC', 'PIC', 'PM'],
+    relatedWorkflowId: 'pim-document-control',
+  },
+
+  // 12. ADDITIONAL ROLES & SPECIALTY CONSULTANTS
+  {
+    id: 'interior-architecture-millwork',
+    term: 'Interior Architecture & AWI Millwork Standards',
+    acronym: 'AWI',
+    category: 'design-docs',
+    phases: ['DD', 'CD', 'CA'],
+    plainDefinition:
+      'Technical detailing of interior finishes, ceilings, and custom architectural woodwork graded under Architectural Woodwork Institute (AWI) tiers: Economy, Custom, and Premium.',
+    inPractice:
+      'Specifying Premium Grade wood veneer for hidden back-of-house breakrooms wastes budget, while forgetting concealed wall blocking behind heavy stone counters causes field rework.',
+    relatedRoles: ['ID', 'PA', 'SPEC', 'GC'],
+  },
+  {
+    id: 'cost-estimator-precon',
+    term: 'Cost Estimator / Preconstruction Estimator',
+    category: 'bidding-cost',
+    phases: ['PD', 'SD', 'DD', 'CD', 'BN', 'CA'],
+    plainDefinition:
+      'Specialist who performs material and labor quantity takeoffs from drawings and BIM models to prepare independent UniFormat/MasterFormat cost estimates, bid leveling sheets, and Change Order audits.',
+    inPractice:
+      'Running an independent third-party estimate alongside the CMAR’s estimate at SD and DD uncovers hidden market escalation or inflated trade pricing early.',
+    relatedRoles: ['EST', 'PM', 'OWN', 'GC'],
+    relatedWorkflowId: 'design-freeze-ve',
+  },
+  {
+    id: 'building-envelope-consultant',
+    term: 'Building Envelope Consultant',
+    category: 'codes-quality',
+    phases: ['SD', 'DD', 'CD', 'CA'],
+    plainDefinition:
+      'Specialty consultant focusing exclusively on exterior waterproofing, roofs, curtain walls, thermal breaks, air/vapor barriers, hygrothermal modeling, and ASTM/AAMA field water testing.',
+    inPractice:
+      'Water intrusion is the leading source of AECO construction claims; bringing an envelope specialist in during DD prevents leaky parapet, plaza-deck, and window-head details.',
+    relatedRoles: ['SPEC-C', 'PA', 'CA', 'CxA/FM'],
+    relatedWorkflowId: 'mockups-qa-testing',
+  },
+  {
+    id: 'vertical-transportation-consultant',
+    term: 'Vertical Transportation Consultant',
+    category: 'design-docs',
+    phases: ['PD', 'SD', 'DD', 'CD', 'CA'],
+    plainDefinition:
+      'Specialist who sizes elevator banks, escalators, and dumbwaiters through traffic-wait simulations and specifies pit depths, hoistway clearances, traction/MRL equipment, and cab finishes.',
+    inPractice:
+      'Elevator shaft sizes and pit depths lock structural core geometry early in SD/DD and are nearly impossible to change once concrete core walls are poured.',
+    relatedRoles: ['SPEC-C', 'PA', 'ENG', 'PM'],
+  },
+  {
+    id: 'code-fire-protection-engineer',
+    term: 'Code & Fire Protection Engineer',
+    acronym: 'FPE',
+    category: 'codes-quality',
+    phases: ['PD', 'SD', 'DD', 'CD', 'CA'],
+    plainDefinition:
+      'Licensed specialist who analyzes complex IBC/NFPA life-safety issues including high-rise egress, atrium smoke-control CFD modeling, hazardous occupancy separation, and performance-based code equivalencies.',
+    inPractice:
+      'Engaged early on hospitals, airports, labs, and tall buildings to secure AHJ approval for alternate means and methods before Construction Documents begin.',
+    relatedRoles: ['SPEC-C', 'PA', 'ENG'],
+    relatedWorkflowId: 'ahj-permitting',
+  },
+  {
+    id: 'acoustical-lighting-consultants',
+    term: 'Acoustical & Architectural Lighting Consultants',
+    category: 'design-docs',
+    phases: ['SD', 'DD', 'CD', 'CA'],
+    plainDefinition:
+      'Specialty designers managing room sound isolation, vibration control, and mechanical noise criteria (Acoustics), alongside daylight modeling, fixture schedules, photometry, and control scenes (Lighting).',
+    inPractice:
+      'Their specifications must integrate tightly with Architectural RCPs, Electrical dimming panels, and Mechanical duct silencers before 50% CD.',
+    relatedRoles: ['SPEC-C', 'ID', 'DA', 'ENG'],
+  },
+  {
+    id: 'medical-lab-equipment-planner',
+    term: 'Medical & Laboratory Equipment Planner',
+    category: 'design-docs',
+    phases: ['PD', 'SD', 'DD', 'CD', 'CA'],
+    plainDefinition:
+      'Specialist who inventories clinical or research equipment (MRI magnets, fume hoods, autoclaves, biosafety cabinets), produces room-by-room cut-sheet books, and defines exact structural, shielding, power, and med-gas rough-ins.',
+    inPractice:
+      'Locks down OFCI vs. CFCI responsibility early so heavy imaging equipment fits through delivery paths and floor slabs carry required vibration isolation.',
+    relatedRoles: ['SPEC-C', 'ID', 'PA', 'ENG', 'OWN'],
+  },
+  {
+    id: 'five-foot-utility-demarcation',
+    term: 'Five-Foot Site Utility Demarcation',
+    category: 'design-docs',
+    phases: ['DD', 'CD', 'BN'],
+    plainDefinition:
+      'Standard AECO scope boundary where the Plumbing Engineer designs water, sanitary, and storm piping inside the building to 5 feet outside the foundation wall, and the Civil Engineer connects from 5 feet outward to municipal mains.',
+    inPractice:
+      'Always verify matching pipe sizes, materials, and invert elevations at the 5-foot line during CD QA/QC so neither trade drops the connection during bidding.',
+    relatedRoles: ['SPEC-C', 'ENG', 'PA', 'GC'],
+  },
+
+  // 13. RENOVATION & OCCUPIED-CAMPUS CONSTRUCTION
+  {
+    id: 'phase-1-2-esa',
+    term: 'Phase I & Phase II Environmental Site Assessment',
+    acronym: 'ESA',
+    category: 'codes-quality',
+    phases: ['PD', 'SD'],
+    plainDefinition:
+      'Two-step environmental due diligence: Phase I reviews historical records and inspects the site for Recognized Environmental Conditions (RECs); Phase II performs physical soil, groundwater, or building-material lab sampling when contamination is suspected.',
+    inPractice:
+      'Commissioned by the Owner during Pre-Design to avoid unexpected contaminated-soil disposal bills or lender holdbacks once excavation begins.',
+    relatedRoles: ['OWN', 'PM', 'SPEC-C', 'GC'],
+    relatedWorkflowId: 'renovation-occupied-phasing',
+  },
+  {
+    id: 'hazmat-abatement',
+    term: 'Hazardous Material Abatement & Air Clearance',
+    category: 'codes-quality',
+    phases: ['PD', 'CD', 'CA'],
+    plainDefinition:
+      'Licensed removal or encapsulation of asbestos-containing materials (ACM), lead-based paint, PCBs, or universal waste inside existing structures, verified by an independent industrial hygienist air-clearance test.',
+    inPractice:
+      'Usually contracted directly by the Owner ahead of general demolition; GC crews cannot enter abated zones without signed third-party clearance certificates.',
+    relatedRoles: ['OWN', 'GC', 'CA'],
+    relatedWorkflowId: 'renovation-occupied-phasing',
+  },
+  {
+    id: 'icra',
+    term: 'Infection Control Risk Assessment',
+    acronym: 'ICRA',
+    category: 'codes-quality',
+    phases: ['DD', 'CD', 'CA'],
+    plainDefinition:
+      'Healthcare risk protocol (ASHE ICRA 2.0) classifying renovation zones by dust generation and adjacent patient vulnerability to dictate containment barriers, HEPA negative-air pressure, anterooms, and cleaning rules.',
+    inPractice:
+      'Class III and IV hospital renovations require full-height hard barriers and continuous digital negative-pressure monitoring signed off daily by Infection Control.',
+    relatedRoles: ['CA', 'GC', 'OWN', 'CxA/FM'],
+    relatedWorkflowId: 'renovation-occupied-phasing',
+  },
+  {
+    id: 'utility-shutdown-mop',
+    term: 'Utility Shutdown Request & Method of Procedure',
+    acronym: 'MOP',
+    category: 'ca-changes',
+    phases: ['CA'],
+    plainDefinition:
+      'Formal advance permit (typically 10 to 14 days ahead) and step-by-step operational script detailing valve/breaker isolation, temporary backup systems, test checks, and rollback steps before interrupting live campus utilities.',
+    inPractice:
+      'Mandatory on active hospitals, data centers, airports, and university campuses to prevent accidental outages in occupied wings.',
+    relatedRoles: ['GC', 'CA', 'CxA/FM', 'OWN'],
+    relatedWorkflowId: 'renovation-occupied-phasing',
+  },
+  {
+    id: 'phased-occupancy-swing-space',
+    term: 'Phased Occupancy & Swing Space',
+    category: 'schedule-finance',
+    phases: ['PD', 'DD', 'CD', 'CA', 'OP'],
+    plainDefinition:
+      'Renovation sequencing strategy where temporary holding quarters (Swing Space) house displaced departments while one wing is renovated, inspected for TCO, and reoccupied before the next wing starts.',
+    inPractice:
+      'Requires explicit life-safety egress separation, temporary fire-alarm zoning, and staggered warranty start dates for each completed phase.',
+    relatedRoles: ['PM', 'PA', 'CA', 'GC', 'OWN'],
+    relatedWorkflowId: 'renovation-occupied-phasing',
+  },
+  {
+    id: 'existing-conditions-verification',
+    term: 'Existing Conditions Verification & GPR Scanning',
+    acronym: 'GPR',
+    category: 'design-docs',
+    phases: ['PD', 'DD', 'CA'],
+    plainDefinition:
+      'Field confirmation of hidden structure and utilities in existing buildings using LiDAR laser scans, selective drywall probes, and Ground Penetrating Radar (GPR) / X-ray before coring concrete slabs.',
+    inPractice:
+      'Legacy blueprints from decades ago are rarely exact; scanning concrete slabs prevents slicing live electrical conduits or post-tensioned structural tendons.',
+    relatedRoles: ['PA', 'BIM', 'ENG', 'GC'],
+    relatedWorkflowId: 'renovation-occupied-phasing',
+  },
+
+  // 14. PUBLIC VS. PRIVATE PROJECT RULES
+  {
+    id: 'prevailing-wage-davis-bacon',
+    term: 'Prevailing Wage & Davis-Bacon Act',
+    category: 'contracts-delivery',
+    phases: ['BN', 'CA'],
+    plainDefinition:
+      'Federal (Davis-Bacon) and state labor laws requiring contractors on publicly funded projects to pay trade workers no less than locally determined hourly base wages plus fringe benefits by craft classification.',
+    inPractice:
+      'Significantly impacts labor estimates compared to private commercial work; non-compliance can freeze progress payments and trigger statutory back-wage penalties.',
+    relatedRoles: ['OWN', 'GC', 'EST', 'CA'],
+    relatedWorkflowId: 'public-compliance-claims',
+  },
+  {
+    id: 'certified-payroll',
+    term: 'Certified Payroll (WH-347)',
+    acronym: 'WH-347',
+    category: 'schedule-finance',
+    phases: ['CA'],
+    plainDefinition:
+      'Weekly sworn payroll report submitted by the General Contractor and every tier of subcontractor on prevailing-wage jobs listing worker classifications, hours worked, wage rates, and fringe contributions.',
+    inPractice:
+      'Public Owners routinely withhold monthly Pay Applications until every active subcontractor’s weekly Certified Payrolls are submitted and verified.',
+    relatedRoles: ['GC', 'OWN', 'CA'],
+    relatedWorkflowId: 'public-compliance-claims',
+  },
+  {
+    id: 'mwbe-dbe-sbe',
+    term: 'MWBE / DBE / SBE Participation Goals',
+    acronym: 'MWBE / DBE',
+    category: 'bidding-cost',
+    phases: ['PD', 'BN', 'CA'],
+    plainDefinition:
+      'Contractual procurement targets on public and institutional projects requiring documented good-faith outreach and spend with certified Minority-, Women-, Disadvantaged-, or Small-Business Enterprises.',
+    inPractice:
+      'Applies to both design sub-consultant teams (during RFQ/RFP pursuits) and construction trade buyouts, audited monthly alongside pay applications.',
+    relatedRoles: ['OWN', 'PIC', 'PM', 'GC'],
+    relatedWorkflowId: 'public-compliance-claims',
+  },
+  {
+    id: 'public-open-bid-or-equal',
+    term: 'Public Open-Bid & "Or Equal" Statutes',
+    category: 'bidding-cost',
+    phases: ['CD', 'BN'],
+    plainDefinition:
+      'Public procurement laws prohibiting restrictive single-manufacturer specifications unless formally justified, requiring at least three competing brands or performance criteria plus "or approved equal" substitution language.',
+    inPractice:
+      'Spec Writers on public schools, civic buildings, and transit work must avoid proprietary sole-source callouts or risk bidder protests that delay award.',
+    relatedRoles: ['SPEC', 'PM', 'OWN', 'CA'],
+    relatedWorkflowId: 'public-compliance-claims',
+  },
+  {
+    id: 'buy-america-baba',
+    term: 'Build America, Buy America Act',
+    acronym: 'BABA',
+    category: 'contracts-delivery',
+    phases: ['CD', 'BN', 'CA'],
+    plainDefinition:
+      'Federal domestic-sourcing mandate requiring iron, steel, manufactured products, and construction materials on federally funded infrastructure and building grants to be produced in the United States unless a formal federal waiver is granted.',
+    inPractice:
+      'Requires domestic mill certificates and manufacturer compliance letters inside CA submittals; discovering non-compliant imported steel or switchgear after delivery halts federal reimbursement.',
+    relatedRoles: ['SPEC', 'GC', 'CA', 'OWN'],
+    relatedWorkflowId: 'public-compliance-claims',
+  },
+  {
+    id: 'lender-draw-inspection',
+    term: 'Construction Lender Draw Inspection',
+    category: 'schedule-finance',
+    phases: ['CA'],
+    plainDefinition:
+      'Monthly independent site audit conducted by a bank’s third-party engineering monitor on privately financed developments to verify completed work, stored materials, budget-to-complete, and lien waivers before releasing loan funds.',
+    inPractice:
+      'Even after the Architect certifies AIA G702/G703, the Lender’s Draw Inspector often walks the jobsite independently and can reduce a draw if schedule slippage or cost-to-complete imbalance appears.',
+    relatedRoles: ['OWN', 'CA', 'GC', 'PM'],
+    relatedWorkflowId: 'public-compliance-claims',
+  },
+
+  // 15. FIRM BUSINESS BASICS & CONSTRUCTION CLAIMS
+  {
+    id: 'utilization-rate',
+    term: 'Utilization Rate (Chargeability)',
+    category: 'schedule-finance',
+    phases: ['PD', 'SD', 'DD', 'CD', 'CA'],
+    plainDefinition:
+      'Architecture and engineering firm metric equal to billable project hours divided by total available paid hours over a period.',
+    inPractice:
+      'Production designers and job captains often target 75% to 85% utilization, while PMs and Principals run lower due to proposals, client management, and studio administration.',
+    relatedRoles: ['PM', 'PIC'],
+  },
+  {
+    id: 'net-multiplier',
+    term: 'Net Multiplier',
+    category: 'schedule-finance',
+    phases: ['PD', 'SD', 'DD', 'CD', 'CA'],
+    plainDefinition:
+      'Core design-firm profitability ratio equal to Net Operating Revenue (total fee minus pass-through consultant fees and reimbursables) divided by Direct Project Labor Cost.',
+    inPractice:
+      'Most healthy architecture firms need a firm-wide net multiplier around 2.8 to 3.2 to cover studio overhead (rent, software, insurance, benefits) and still earn a sustainable profit margin.',
+    relatedRoles: ['PM', 'PIC'],
+  },
+  {
+    id: 'earned-value-fee-burn',
+    term: 'Earned Value vs. Fee Burn',
+    acronym: 'EV',
+    category: 'schedule-finance',
+    phases: ['SD', 'DD', 'CD', 'CA'],
+    plainDefinition:
+      'Project financial comparison measuring Earned Value (estimated physical percent of phase deliverables complete multiplied by phase fee) against Fee Burn (actual labor dollars spent to date).',
+    inPractice:
+      'A phase that is 70% spent in labor but only 45% drawn is bleeding fee; checking Earned Value biweekly catches scope creep before it turns into a write-off.',
+    relatedRoles: ['PM', 'PIC', 'PA'],
+  },
+  {
+    id: 'wip-write-offs',
+    term: 'Work-in-Progress (WIP) & Write-Offs',
+    acronym: 'WIP',
+    category: 'schedule-finance',
+    phases: ['SD', 'DD', 'CD', 'CA'],
+    plainDefinition:
+      'WIP is the dollar value of staff hours logged to a project that have not yet been invoiced; a Write-Off occurs when logged hours exceed the fixed fee cap and must be removed from unbilled revenue.',
+    inPractice:
+      'Large sudden write-offs at the end of CDs distort firm cash flow; PMs audit WIP monthly to convert legitimate extra work into approved Additional Services early.',
+    relatedRoles: ['PM', 'PIC'],
+  },
+  {
+    id: 'constructive-change',
+    term: 'Constructive Change',
+    category: 'ca-changes',
+    phases: ['CA'],
+    plainDefinition:
+      'Informal act, RFI answer, defective specification, or over-strict inspection by the Owner or design team that compels the Contractor to perform work beyond the Contract Documents without issuing a formal Change Order.',
+    inPractice:
+      'Classic example: marking up a shop drawing to upgrade a material quality beyond what was specified, or issuing an ASI that actually adds scope and cost.',
+    relatedRoles: ['CA', 'PM', 'GC', 'OWN'],
+    relatedWorkflowId: 'public-compliance-claims',
+  },
+  {
+    id: 'directed-constructive-acceleration',
+    term: 'Directed vs. Constructive Acceleration',
+    category: 'schedule-finance',
+    phases: ['CA'],
+    plainDefinition:
+      'Directed Acceleration is an explicit Owner order to finish earlier (paying overtime/extra crews via Change Order). Constructive Acceleration occurs when the Contractor earns an excusable delay extension, the Owner refuses to extend the finish date, and the Contractor must spend overtime to avoid Liquidated Damages.',
+    inPractice:
+      'Reviewing Time Impact Analyses promptly prevents a disputed schedule delay from turning into an expensive Constructive Acceleration claim.',
+    relatedRoles: ['CA', 'OWN', 'GC', 'PM'],
+    relatedWorkflowId: 'public-compliance-claims',
+  },
+  {
+    id: 'concurrent-delay',
+    term: 'Concurrent Delay',
+    category: 'schedule-finance',
+    phases: ['CA'],
+    plainDefinition:
+      'Situation where two independent critical-path delays occur during the same time window, one caused by the Owner/design team and one caused by the Contractor.',
+    inPractice:
+      'Under most construction contracts, Concurrent Delay grants the Contractor an excusable, non-compensable time extension (relief from Liquidated Damages, but zero Extended General Conditions money).',
+    relatedRoles: ['CA', 'GC', 'OWN', 'EST'],
+    relatedWorkflowId: 'public-compliance-claims',
+  },
+  {
+    id: 'extended-general-conditions',
+    term: 'Extended General Conditions',
+    category: 'schedule-finance',
+    phases: ['CA'],
+    plainDefinition:
+      'Time-related jobsite overhead costs (superintendent and PM salaries, site trailer rent, temporary power, fencing, insurance) claimed by a Contractor when a compensable Owner delay extends the overall project duration.',
+    inPractice:
+      'Must be audited against actual daily time-dependent costs rather than fixed one-time mobilization fees or percentage markups.',
+    relatedRoles: ['EST', 'CA', 'GC', 'OWN'],
+    relatedWorkflowId: 'public-compliance-claims',
   },
 ];
 
